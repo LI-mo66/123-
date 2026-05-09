@@ -1,0 +1,4430 @@
+[
+  {
+    "id": 1,
+    "section": "1.1 书法艺术和书法习字",
+    "type": "single",
+    "question": "书法定义的要点不包括（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "表现方法"
+      },
+      {
+        "label": "B",
+        "text": "书写工具"
+      },
+      {
+        "label": "C",
+        "text": "表现对象"
+      },
+      {
+        "label": "D",
+        "text": "书写人群"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 2,
+    "section": "1.1 书法艺术和书法习字",
+    "type": "single",
+    "question": "中国古代（）的转写就是日本的平假名和片假名。",
+    "options": [
+      {
+        "label": "A",
+        "text": "行书"
+      },
+      {
+        "label": "B",
+        "text": "楷书"
+      },
+      {
+        "label": "C",
+        "text": "草书"
+      },
+      {
+        "label": "D",
+        "text": "隶书"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 3,
+    "section": "1.1 书法艺术和书法习字",
+    "type": "single",
+    "question": "不属于汉字文化圈的国家是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "阿富汗"
+      },
+      {
+        "label": "B",
+        "text": "韩国"
+      },
+      {
+        "label": "C",
+        "text": "日本"
+      },
+      {
+        "label": "D",
+        "text": "新加坡"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 4,
+    "section": "1.1 书法艺术和书法习字",
+    "type": "judge",
+    "question": "从广义上讲，书写文字的方法就是书法。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 5,
+    "section": "1.1 书法艺术和书法习字",
+    "type": "judge",
+    "question": "概念内涵丰富了，外延也会随之扩大。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 6,
+    "section": "1.2 书法自觉和书法意义",
+    "type": "single",
+    "question": "（）时期是书法艺术的自觉时期。",
+    "options": [
+      {
+        "label": "A",
+        "text": "明朝"
+      },
+      {
+        "label": "B",
+        "text": "唐朝"
+      },
+      {
+        "label": "C",
+        "text": "西周"
+      },
+      {
+        "label": "D",
+        "text": "魏晋"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 7,
+    "section": "1.2 书法自觉和书法意义",
+    "type": "single",
+    "question": "（）是秦始皇统一中国以后采用的文字。",
+    "options": [
+      {
+        "label": "A",
+        "text": "金文"
+      },
+      {
+        "label": "B",
+        "text": "小篆"
+      },
+      {
+        "label": "C",
+        "text": "甲骨文"
+      },
+      {
+        "label": "D",
+        "text": "汉隶"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 8,
+    "section": "1.2 书法自觉和书法意义",
+    "type": "single",
+    "question": "（）早期的考古学文化的代表是仰韶文化。",
+    "options": [
+      {
+        "label": "A",
+        "text": "黄河中上游地区"
+      },
+      {
+        "label": "B",
+        "text": "山东地区"
+      },
+      {
+        "label": "C",
+        "text": "黄河中下游"
+      },
+      {
+        "label": "D",
+        "text": "长江流域地区"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 9,
+    "section": "1.2 书法自觉和书法意义",
+    "type": "judge",
+    "question": "书法的历史就是文字的历史（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 10,
+    "section": "1.2 书法自觉和书法意义",
+    "type": "judge",
+    "question": "甲骨文是中国最早的文字（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 11,
+    "section": "2.1 仓颉说和伏羲说",
+    "type": "single",
+    "question": "奚仲发明了（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "书"
+      },
+      {
+        "label": "B",
+        "text": "稼"
+      },
+      {
+        "label": "C",
+        "text": "邢"
+      },
+      {
+        "label": "D",
+        "text": "车"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 12,
+    "section": "2.1 仓颉说和伏羲说",
+    "type": "single",
+    "question": "关于汉字起源的说法不正确的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "源于图画说"
+      },
+      {
+        "label": "B",
+        "text": "结绳记事说"
+      },
+      {
+        "label": "C",
+        "text": "瓷器符号说"
+      },
+      {
+        "label": "D",
+        "text": "八卦说"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 13,
+    "section": "2.1 仓颉说和伏羲说",
+    "type": "single",
+    "question": "（）是埃及最古老的文字。",
+    "options": [
+      {
+        "label": "A",
+        "text": "圣书字"
+      },
+      {
+        "label": "B",
+        "text": "楔形字"
+      },
+      {
+        "label": "C",
+        "text": "表形字"
+      },
+      {
+        "label": "D",
+        "text": "汉字"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 14,
+    "section": "2.1 仓颉说和伏羲说",
+    "type": "judge",
+    "question": "位列十三经之首的是《诗经》。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 15,
+    "section": "2.1 仓颉说和伏羲说",
+    "type": "judge",
+    "question": "后稷被认为是西周人的祖先。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 16,
+    "section": "2.2 黄河上游文化说",
+    "type": "single",
+    "question": "（）是南宋著名学者郑桥的作品。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《满江红》"
+      },
+      {
+        "label": "B",
+        "text": "《题临安邸》"
+      },
+      {
+        "label": "C",
+        "text": "《过零丁洋》"
+      },
+      {
+        "label": "D",
+        "text": "《通志》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 17,
+    "section": "2.2 黄河上游文化说",
+    "type": "single",
+    "question": "八卦由八种卦相来象征着天地八种不同性质的事物，而其中乾代表了（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "水"
+      },
+      {
+        "label": "B",
+        "text": "地"
+      },
+      {
+        "label": "C",
+        "text": "天"
+      },
+      {
+        "label": "D",
+        "text": "火"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 18,
+    "section": "2.2 黄河上游文化说",
+    "type": "single",
+    "question": "（）主张：“一生二，二生三，三生万物”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "道家"
+      },
+      {
+        "label": "B",
+        "text": "儒家"
+      },
+      {
+        "label": "C",
+        "text": "法家"
+      },
+      {
+        "label": "D",
+        "text": "墨家"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 19,
+    "section": "2.2 黄河上游文化说",
+    "type": "judge",
+    "question": "一个民族、一个部落甚至是一个人都可以创造文字。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 20,
+    "section": "2.2 黄河上游文化说",
+    "type": "judge",
+    "question": "文字是用于记录语言的一种工具。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 21,
+    "section": "2.3 黄河中下游文化说",
+    "type": "single",
+    "question": "（）是山东地区的代表文化。",
+    "options": [
+      {
+        "label": "A",
+        "text": "半坡文化"
+      },
+      {
+        "label": "B",
+        "text": "仰韶文化"
+      },
+      {
+        "label": "C",
+        "text": "河姆渡文化"
+      },
+      {
+        "label": "D",
+        "text": "龙山文化"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 22,
+    "section": "2.3 黄河中下游文化说",
+    "type": "single",
+    "question": "（）时期出现了印陶文。",
+    "options": [
+      {
+        "label": "A",
+        "text": "西周"
+      },
+      {
+        "label": "B",
+        "text": "战国"
+      },
+      {
+        "label": "C",
+        "text": "春秋"
+      },
+      {
+        "label": "D",
+        "text": "商朝"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 23,
+    "section": "2.3 黄河中下游文化说",
+    "type": "single",
+    "question": "丁公陶文是在（）被发现的。",
+    "options": [
+      {
+        "label": "A",
+        "text": "山东地区"
+      },
+      {
+        "label": "B",
+        "text": "河北地区"
+      },
+      {
+        "label": "C",
+        "text": "东北地区"
+      },
+      {
+        "label": "D",
+        "text": "河南地区"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 24,
+    "section": "2.3 黄河中下游文化说",
+    "type": "judge",
+    "question": "汉字起源于史前时期陶器刻划的符号。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 25,
+    "section": "2.3 黄河中下游文化说",
+    "type": "judge",
+    "question": "早期文字的形成是写出来的。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 26,
+    "section": "3.1 千年甲骨的发现之谜",
+    "type": "single",
+    "question": "甲骨文的主要使用时期是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "春秋"
+      },
+      {
+        "label": "B",
+        "text": "夏朝"
+      },
+      {
+        "label": "C",
+        "text": "西周"
+      },
+      {
+        "label": "D",
+        "text": "商朝"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 27,
+    "section": "3.1 千年甲骨的发现之谜",
+    "type": "single",
+    "question": "甲骨文的发现者不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "王懿荣"
+      },
+      {
+        "label": "B",
+        "text": "王襄"
+      },
+      {
+        "label": "C",
+        "text": "罗振玉"
+      },
+      {
+        "label": "D",
+        "text": "孟广慧"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 28,
+    "section": "3.1 千年甲骨的发现之谜",
+    "type": "single",
+    "question": "（）不属于甲骨四堂。",
+    "options": [
+      {
+        "label": "A",
+        "text": "刘鹗"
+      },
+      {
+        "label": "B",
+        "text": "王国维"
+      },
+      {
+        "label": "C",
+        "text": "郭沫若"
+      },
+      {
+        "label": "D",
+        "text": "董作宾"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 29,
+    "section": "3.1 千年甲骨的发现之谜",
+    "type": "judge",
+    "question": "通常说的甲骨文就是指殷墟甲骨文。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 30,
+    "section": "3.1 千年甲骨的发现之谜",
+    "type": "judge",
+    "question": "国子监是古代的一个管理机构。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 31,
+    "section": "3.2 甲骨文字的特点（上）",
+    "type": "single",
+    "question": "文字造字的方法主要有六种，（）是排在第一位的。",
+    "options": [
+      {
+        "label": "A",
+        "text": "会意"
+      },
+      {
+        "label": "B",
+        "text": "假借"
+      },
+      {
+        "label": "C",
+        "text": "形声"
+      },
+      {
+        "label": "D",
+        "text": "象形"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 32,
+    "section": "3.2 甲骨文字的特点（上）",
+    "type": "single",
+    "question": "（）是我们国家目前见到的最早的系统文字",
+    "options": [
+      {
+        "label": "A",
+        "text": "金文"
+      },
+      {
+        "label": "B",
+        "text": "甲骨文"
+      },
+      {
+        "label": "C",
+        "text": "陶文"
+      },
+      {
+        "label": "D",
+        "text": "隶书"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 33,
+    "section": "3.2 甲骨文字的特点（上）",
+    "type": "single",
+    "question": "（）是甲骨文的发现地。",
+    "options": [
+      {
+        "label": "A",
+        "text": "河南安阳"
+      },
+      {
+        "label": "B",
+        "text": "陕西西安"
+      },
+      {
+        "label": "C",
+        "text": "山东济南"
+      },
+      {
+        "label": "D",
+        "text": "河南洛阳"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 34,
+    "section": "3.2 甲骨文字的特点（上）",
+    "type": "judge",
+    "question": "甲骨文是一种象形文字。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 35,
+    "section": "3.2 甲骨文字的特点（上）",
+    "type": "judge",
+    "question": "卜辞是甲骨文形成的文句。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 36,
+    "section": "3.3 甲骨文字的特点（下）",
+    "type": "single",
+    "question": "（）是“王”字最早的意思。",
+    "options": [
+      {
+        "label": "A",
+        "text": "天子"
+      },
+      {
+        "label": "B",
+        "text": "王子"
+      },
+      {
+        "label": "C",
+        "text": "领导"
+      },
+      {
+        "label": "D",
+        "text": "武器"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 37,
+    "section": "3.3 甲骨文字的特点（下）",
+    "type": "single",
+    "question": "甲骨文字的美不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "圆润秀美"
+      },
+      {
+        "label": "B",
+        "text": "象形性"
+      },
+      {
+        "label": "C",
+        "text": "左右式对换"
+      },
+      {
+        "label": "D",
+        "text": "对称字"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 38,
+    "section": "3.3 甲骨文字的特点（下）",
+    "type": "multi",
+    "question": "以下哪个属于书法的基本要素？（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "字法"
+      },
+      {
+        "label": "B",
+        "text": "句法"
+      },
+      {
+        "label": "C",
+        "text": "笔法"
+      },
+      {
+        "label": "D",
+        "text": "章法"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 39,
+    "section": "3.3 甲骨文字的特点（下）",
+    "type": "judge",
+    "question": "甲骨文在不同的分期写法是一样的。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 40,
+    "section": "3.3 甲骨文字的特点（下）",
+    "type": "judge",
+    "question": "甲骨文属于自觉的书法艺术体系。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 41,
+    "section": "4.1 殷商金文",
+    "type": "single",
+    "question": "金文刻铸在（）的表面。",
+    "options": [
+      {
+        "label": "A",
+        "text": "龟甲兽骨"
+      },
+      {
+        "label": "B",
+        "text": "刻石"
+      },
+      {
+        "label": "C",
+        "text": "简牍帛书"
+      },
+      {
+        "label": "D",
+        "text": "青铜器"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 42,
+    "section": "4.1 殷商金文",
+    "type": "single",
+    "question": "（）是商周时期占主导地位的文字。",
+    "options": [
+      {
+        "label": "A",
+        "text": "简牍文字"
+      },
+      {
+        "label": "B",
+        "text": "甲骨文"
+      },
+      {
+        "label": "C",
+        "text": "金文"
+      },
+      {
+        "label": "D",
+        "text": "陶文"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 43,
+    "section": "4.1 殷商金文",
+    "type": "multi",
+    "question": "以下（）不是欧阳修的作品。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《集古录》"
+      },
+      {
+        "label": "B",
+        "text": "《金石录》"
+      },
+      {
+        "label": "C",
+        "text": "《历代钟鼎彝器款识法帖》"
+      },
+      {
+        "label": "D",
+        "text": "《捃古录金文》"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 44,
+    "section": "4.1 殷商金文",
+    "type": "judge",
+    "question": "断代法是研究金文的基本方法之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 45,
+    "section": "4.1 殷商金文",
+    "type": "judge",
+    "question": "甲骨文又名钟鼎文或中鼎款识。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 46,
+    "section": "4.2 两周金文",
+    "type": "single",
+    "question": "“子子孙孙永宝用”是在（）出现的一种嘏辞。",
+    "options": [
+      {
+        "label": "A",
+        "text": "西周早期"
+      },
+      {
+        "label": "B",
+        "text": "商代晚期"
+      },
+      {
+        "label": "C",
+        "text": "西周晚期"
+      },
+      {
+        "label": "D",
+        "text": "西周中期"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 47,
+    "section": "4.2 两周金文",
+    "type": "single",
+    "question": "（）是第一次出现了“中国”这两个字的器物。",
+    "options": [
+      {
+        "label": "A",
+        "text": "天亡"
+      },
+      {
+        "label": "B",
+        "text": "利簋"
+      },
+      {
+        "label": "C",
+        "text": "何尊"
+      },
+      {
+        "label": "D",
+        "text": "保卣"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 48,
+    "section": "4.2 两周金文",
+    "type": "single",
+    "question": "（）的主要存在时期是西周。",
+    "options": [
+      {
+        "label": "A",
+        "text": "金文"
+      },
+      {
+        "label": "B",
+        "text": "陶文"
+      },
+      {
+        "label": "C",
+        "text": "甲骨文"
+      },
+      {
+        "label": "D",
+        "text": "隶书"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 49,
+    "section": "4.2 两周金文",
+    "type": "judge",
+    "question": "象形意味弱是商代金文的书法特点。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 50,
+    "section": "4.2 两周金文",
+    "type": "judge",
+    "question": "长铭文字最早出现于商代晚期。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 51,
+    "section": "4.3 诸侯金文",
+    "type": "single",
+    "question": "（）的一个主要特点是在兵器上刻铸文字。",
+    "options": [
+      {
+        "label": "A",
+        "text": "西晋时期"
+      },
+      {
+        "label": "B",
+        "text": "春秋时期"
+      },
+      {
+        "label": "C",
+        "text": "西周时期"
+      },
+      {
+        "label": "D",
+        "text": "战国时期"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 52,
+    "section": "4.3 诸侯金文",
+    "type": "single",
+    "question": "周代的中兴之主是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "周厉王"
+      },
+      {
+        "label": "B",
+        "text": "周宣王"
+      },
+      {
+        "label": "C",
+        "text": "周夷王"
+      },
+      {
+        "label": "D",
+        "text": "周幽王"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 53,
+    "section": "4.3 诸侯金文",
+    "type": "single",
+    "question": "（）是周宣王时期出现的著名的青铜器。",
+    "options": [
+      {
+        "label": "A",
+        "text": "毛公鼎"
+      },
+      {
+        "label": "B",
+        "text": "司母戊大方鼎"
+      },
+      {
+        "label": "C",
+        "text": "四羊方尊"
+      },
+      {
+        "label": "D",
+        "text": "龙虎尊"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 54,
+    "section": "4.3 诸侯金文",
+    "type": "judge",
+    "question": "长铭较多是春秋晚期金文内容的特征。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 55,
+    "section": "4.3 诸侯金文",
+    "type": "judge",
+    "question": "商周时期，在以楚国为主的南方地区中，文字变化的特点是以齐长为美。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 56,
+    "section": "5.1 小篆的起源",
+    "type": "single",
+    "question": "不属于小篆的书法特征是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "字形扁平"
+      },
+      {
+        "label": "B",
+        "text": "圆润秀美"
+      },
+      {
+        "label": "C",
+        "text": "笔画整齐"
+      },
+      {
+        "label": "D",
+        "text": "线条匀称"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 57,
+    "section": "5.1 小篆的起源",
+    "type": "multi",
+    "question": "以下属于常说的书体的名字是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "真"
+      },
+      {
+        "label": "B",
+        "text": "草"
+      },
+      {
+        "label": "C",
+        "text": "隶"
+      },
+      {
+        "label": "D",
+        "text": "文"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": 58,
+    "section": "5.1 小篆的起源",
+    "type": "multi",
+    "question": "下列不属于“秦书八体”的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "甲骨文"
+      },
+      {
+        "label": "B",
+        "text": "小篆"
+      },
+      {
+        "label": "C",
+        "text": "草书"
+      },
+      {
+        "label": "D",
+        "text": "楷书"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 59,
+    "section": "5.1 小篆的起源",
+    "type": "judge",
+    "question": "所用形体的多变性是秦代小篆最大的文字特点。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 60,
+    "section": "5.1 小篆的起源",
+    "type": "judge",
+    "question": "秦时期古隶多用于非正式场合。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 61,
+    "section": "5.2 方圆笔法",
+    "type": "single",
+    "question": "不属于汉篆文字的结构特点是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "方圆不悖"
+      },
+      {
+        "label": "B",
+        "text": "屈伸有致"
+      },
+      {
+        "label": "C",
+        "text": "增删就形"
+      },
+      {
+        "label": "D",
+        "text": "字形修长"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 62,
+    "section": "5.2 方圆笔法",
+    "type": "single",
+    "question": "（）是汉代新出现的一种书体。",
+    "options": [
+      {
+        "label": "A",
+        "text": "草书"
+      },
+      {
+        "label": "B",
+        "text": "隶书"
+      },
+      {
+        "label": "C",
+        "text": "楷书"
+      },
+      {
+        "label": "D",
+        "text": "篆书"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 63,
+    "section": "5.2 方圆笔法",
+    "type": "single",
+    "question": "（）的主要的书写方式是以圆笔为主。",
+    "options": [
+      {
+        "label": "A",
+        "text": "小篆"
+      },
+      {
+        "label": "B",
+        "text": "金文"
+      },
+      {
+        "label": "C",
+        "text": "大篆"
+      },
+      {
+        "label": "D",
+        "text": "隶书"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 64,
+    "section": "5.2 方圆笔法",
+    "type": "judge",
+    "question": "小篆在汉代还是一种正式的书体。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 65,
+    "section": "5.2 方圆笔法",
+    "type": "judge",
+    "question": "篆书既是一种书体也是一种字体。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 66,
+    "section": "6.1 隶书起源",
+    "type": "single",
+    "question": "隶书的书写载体是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "铁器"
+      },
+      {
+        "label": "B",
+        "text": "龟甲兽骨"
+      },
+      {
+        "label": "C",
+        "text": "青铜器"
+      },
+      {
+        "label": "D",
+        "text": "简牍帛书和刻石"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 67,
+    "section": "6.1 隶书起源",
+    "type": "multi",
+    "question": "下列不属于今文字范畴的字体是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "甲骨文"
+      },
+      {
+        "label": "B",
+        "text": "隶书"
+      },
+      {
+        "label": "C",
+        "text": "金文"
+      },
+      {
+        "label": "D",
+        "text": "小篆"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 68,
+    "section": "6.1 隶书起源",
+    "type": "multi",
+    "question": "下列属于汉碑隶书刻石的内容是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "契约"
+      },
+      {
+        "label": "B",
+        "text": "纪功"
+      },
+      {
+        "label": "C",
+        "text": "祭祀"
+      },
+      {
+        "label": "D",
+        "text": "经典"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  {
+    "id": 69,
+    "section": "6.1 隶书起源",
+    "type": "judge",
+    "question": "隶书在书法史上是一个质的转变和过渡，它上承篆书下启草书。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 70,
+    "section": "6.1 隶书起源",
+    "type": "judge",
+    "question": "隶书使书法告别了延续三千多年的古文字，开启了今文字。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 71,
+    "section": "6.2 帛书汉简",
+    "type": "single",
+    "question": "（）是隶书文字最明显的特征。",
+    "options": [
+      {
+        "label": "A",
+        "text": "笔直"
+      },
+      {
+        "label": "B",
+        "text": "平整"
+      },
+      {
+        "label": "C",
+        "text": "松散"
+      },
+      {
+        "label": "D",
+        "text": "蚕头燕尾"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 72,
+    "section": "6.2 帛书汉简",
+    "type": "single",
+    "question": "隶书主要的使用时期是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "商"
+      },
+      {
+        "label": "B",
+        "text": "西周"
+      },
+      {
+        "label": "C",
+        "text": "汉代"
+      },
+      {
+        "label": "D",
+        "text": "秦"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 73,
+    "section": "6.2 帛书汉简",
+    "type": "multi",
+    "question": "以下哪个属于隶书刻石？（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "五凤二年刻石"
+      },
+      {
+        "label": "B",
+        "text": "广陵中殿刻石"
+      },
+      {
+        "label": "C",
+        "text": "鹿孝禹刻石"
+      },
+      {
+        "label": "D",
+        "text": "杨量买山刻石"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  {
+    "id": 74,
+    "section": "6.2 帛书汉简",
+    "type": "judge",
+    "question": "在西汉初年，隶书被当做学童应试的内容之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 75,
+    "section": "6.2 帛书汉简",
+    "type": "judge",
+    "question": "汉代书写的主要形式是篆书。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 76,
+    "section": "6.3 木犊石碑",
+    "type": "single",
+    "question": "下列哪个碑出土于安阳。（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "《乙瑛碑》"
+      },
+      {
+        "label": "B",
+        "text": "《草金碑》"
+      },
+      {
+        "label": "C",
+        "text": "《史晨碑》"
+      },
+      {
+        "label": "D",
+        "text": "《张景碑》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 77,
+    "section": "6.3 木犊石碑",
+    "type": "single",
+    "question": "“自汉代以来，碑碣云起”这句话出自刘勰的哪部作品？（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "《文心雕龙》"
+      },
+      {
+        "label": "B",
+        "text": "《灭惑论》"
+      },
+      {
+        "label": "C",
+        "text": "《梁建安王造剡山石城寺石像碑》"
+      },
+      {
+        "label": "D",
+        "text": "《神思》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 78,
+    "section": "6.3 木犊石碑",
+    "type": "multi",
+    "question": "以下属于东汉隶书的风格是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "力求统一"
+      },
+      {
+        "label": "B",
+        "text": "平整端方"
+      },
+      {
+        "label": "C",
+        "text": "怪诞草率"
+      },
+      {
+        "label": "D",
+        "text": "清俊秀雅"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 79,
+    "section": "6.3 木犊石碑",
+    "type": "judge",
+    "question": "到西汉时期，隶书发展已经渐趋成熟了。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 80,
+    "section": "6.3 木犊石碑",
+    "type": "judge",
+    "question": "东汉前期隶书的代表作是《三老讳字忌日记》。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 81,
+    "section": "7.1 书法自觉",
+    "type": "single",
+    "question": "下列哪个是对书法艺术的时代特征错误的概括？（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "宋人尚意"
+      },
+      {
+        "label": "B",
+        "text": "晋人尚韵"
+      },
+      {
+        "label": "C",
+        "text": "唐人尚法"
+      },
+      {
+        "label": "D",
+        "text": "清人尚姿"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 82,
+    "section": "7.1 书法自觉",
+    "type": "single",
+    "question": "明代至清中叶是自觉书法艺术的（ ）时期。",
+    "options": [
+      {
+        "label": "A",
+        "text": "守成"
+      },
+      {
+        "label": "B",
+        "text": "发皇"
+      },
+      {
+        "label": "C",
+        "text": "集大成"
+      },
+      {
+        "label": "D",
+        "text": "求变"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 83,
+    "section": "7.1 书法自觉",
+    "type": "multi",
+    "question": "属于书法基本理论的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "本质论"
+      },
+      {
+        "label": "B",
+        "text": "现象论"
+      },
+      {
+        "label": "C",
+        "text": "技法论"
+      },
+      {
+        "label": "D",
+        "text": "创作论"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 84,
+    "section": "7.1 书法自觉",
+    "type": "judge",
+    "question": "唐代著名书法家孙过庭的代表作是《书谱》。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 85,
+    "section": "7.1 书法自觉",
+    "type": "judge",
+    "question": "张大千画的作品之一是《竹林七贤》。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 86,
+    "section": "7.2 楷书起源",
+    "type": "single",
+    "question": "在书法史上，书法家（）被誉为“小圣”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "钟繇"
+      },
+      {
+        "label": "B",
+        "text": "王羲之"
+      },
+      {
+        "label": "C",
+        "text": "钟会"
+      },
+      {
+        "label": "D",
+        "text": "王献之"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 87,
+    "section": "7.2 楷书起源",
+    "type": "single",
+    "question": "（）是汉末的刘德升发明的。",
+    "options": [
+      {
+        "label": "A",
+        "text": "行书"
+      },
+      {
+        "label": "B",
+        "text": "楷书"
+      },
+      {
+        "label": "C",
+        "text": "草书"
+      },
+      {
+        "label": "D",
+        "text": "隶书"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 88,
+    "section": "7.2 楷书起源",
+    "type": "multi",
+    "question": "以下属于王羲之楷书的传世刻本是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《宣示表》"
+      },
+      {
+        "label": "B",
+        "text": "《乐毅论》"
+      },
+      {
+        "label": "C",
+        "text": "《黄庭经》"
+      },
+      {
+        "label": "D",
+        "text": "《东方朔画赞》"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 89,
+    "section": "7.2 楷书起源",
+    "type": "judge",
+    "question": "大楷是保留至今最早的楷书。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 90,
+    "section": "7.2 楷书起源",
+    "type": "judge",
+    "question": "楷书是由隶书转变而来的。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 91,
+    "section": "7.3 行书起源（上）",
+    "type": "single",
+    "question": "王珉的《行书状》形容了（）之美。",
+    "options": [
+      {
+        "label": "A",
+        "text": "草书"
+      },
+      {
+        "label": "B",
+        "text": "楷书"
+      },
+      {
+        "label": "C",
+        "text": "隶书"
+      },
+      {
+        "label": "D",
+        "text": "行书"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 92,
+    "section": "7.3 行书起源（上）",
+    "type": "multi",
+    "question": "以下属于唐代的行书家的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "欧阳询"
+      },
+      {
+        "label": "B",
+        "text": "张旭"
+      },
+      {
+        "label": "C",
+        "text": "虞世南"
+      },
+      {
+        "label": "D",
+        "text": "褚遂良"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 93,
+    "section": "7.3 行书起源（上）",
+    "type": "multi",
+    "question": "以下属于王羲之的书法理论贡献是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《论书》"
+      },
+      {
+        "label": "B",
+        "text": "《用笔赋》"
+      },
+      {
+        "label": "C",
+        "text": "《洛神赋》"
+      },
+      {
+        "label": "D",
+        "text": "《书论》"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ]
+  },
+  {
+    "id": 94,
+    "section": "7.3 行书起源（上）",
+    "type": "judge",
+    "question": "在中国的书法史上数量最多的是草书。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 95,
+    "section": "7.3 行书起源（上）",
+    "type": "judge",
+    "question": "魏晋名士的特点是重声誉、重细节，同时也讲究容止。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 96,
+    "section": "7.4 行书起源（下）",
+    "type": "single",
+    "question": "（）是王献之的楷书代表作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《兰草贴》"
+      },
+      {
+        "label": "B",
+        "text": "《黄庭经》"
+      },
+      {
+        "label": "C",
+        "text": "《乐毅论》"
+      },
+      {
+        "label": "D",
+        "text": "《洛神赋》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 97,
+    "section": "7.4 行书起源（下）",
+    "type": "single",
+    "question": "（）被称为“天下第一行书”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《兰亭序》"
+      },
+      {
+        "label": "B",
+        "text": "《祭侄文稿》"
+      },
+      {
+        "label": "C",
+        "text": "《中秋帖》"
+      },
+      {
+        "label": "D",
+        "text": "《寒食帖》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 98,
+    "section": "7.4 行书起源（下）",
+    "type": "multi",
+    "question": "以下属于《兰亭序》的摹本是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "虞世南临本"
+      },
+      {
+        "label": "B",
+        "text": "欧阳询临本"
+      },
+      {
+        "label": "C",
+        "text": "褚遂良临本"
+      },
+      {
+        "label": "D",
+        "text": "冯承素临本"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 99,
+    "section": "7.4 行书起源（下）",
+    "type": "judge",
+    "question": "王献之是一个楷书书法家。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 100,
+    "section": "7.4 行书起源（下）",
+    "type": "judge",
+    "question": "王献之的贡献是在书法上创造了神俊言美的大令体。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 101,
+    "section": "8.1 三草之分",
+    "type": "single",
+    "question": "急就章的初始含义是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "在很短时间完成的东西"
+      },
+      {
+        "label": "B",
+        "text": "古代的一种识字课本"
+      },
+      {
+        "label": "C",
+        "text": "铺救"
+      },
+      {
+        "label": "D",
+        "text": "负笈"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 102,
+    "section": "8.1 三草之分",
+    "type": "single",
+    "question": "（）是《草书势》的作者。",
+    "options": [
+      {
+        "label": "A",
+        "text": "崔瑗"
+      },
+      {
+        "label": "B",
+        "text": "卫恒"
+      },
+      {
+        "label": "C",
+        "text": "晓衍"
+      },
+      {
+        "label": "D",
+        "text": "杨泉"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 103,
+    "section": "8.1 三草之分",
+    "type": "multi",
+    "question": "关于“章草”的说法不正确的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "“章”表示有章法"
+      },
+      {
+        "label": "B",
+        "text": "“章”得名于东汉章帝"
+      },
+      {
+        "label": "C",
+        "text": "“章草”用于奏章"
+      },
+      {
+        "label": "D",
+        "text": "“章”来源于《急就章》的“章”"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": 104,
+    "section": "8.1 三草之分",
+    "type": "judge",
+    "question": "《法书考》是书法理论家盛熙明的作品之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 105,
+    "section": "8.1 三草之分",
+    "type": "judge",
+    "question": "狂草是草书的最早形态。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 106,
+    "section": "8.2 二王行草（上）",
+    "type": "single",
+    "question": "（）是保存时代最早的有关实际章草的墨迹。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《出师表》"
+      },
+      {
+        "label": "B",
+        "text": "《月仪帖》"
+      },
+      {
+        "label": "C",
+        "text": "《绝交书》"
+      },
+      {
+        "label": "D",
+        "text": "《平复帖》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 107,
+    "section": "8.2 二王行草（上）",
+    "type": "single",
+    "question": "（）被后人称为“草圣”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "怀素"
+      },
+      {
+        "label": "B",
+        "text": "索靖"
+      },
+      {
+        "label": "C",
+        "text": "张芝"
+      },
+      {
+        "label": "D",
+        "text": "王羲之"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 108,
+    "section": "8.2 二王行草（上）",
+    "type": "single",
+    "question": "（）是杨泉的代表作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《草书赋》"
+      },
+      {
+        "label": "B",
+        "text": "《四体书势》"
+      },
+      {
+        "label": "C",
+        "text": "《草书状》"
+      },
+      {
+        "label": "D",
+        "text": "《草书势》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 109,
+    "section": "8.2 二王行草（上）",
+    "type": "judge",
+    "question": "今草的体势是在西晋初年基本上完成的。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 110,
+    "section": "8.2 二王行草（上）",
+    "type": "judge",
+    "question": "《草书势》不仅是一篇理论著作，也是草书体中难得的佳作。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 111,
+    "section": "8.3 二王行草（下）",
+    "type": "single",
+    "question": "（）是《太子舍人帖》的作者。",
+    "options": [
+      {
+        "label": "A",
+        "text": "王僧虔"
+      },
+      {
+        "label": "B",
+        "text": "王慈"
+      },
+      {
+        "label": "C",
+        "text": "王志"
+      },
+      {
+        "label": "D",
+        "text": "王献之"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 112,
+    "section": "8.3 二王行草（下）",
+    "type": "multi",
+    "question": "三希堂法帖包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《大观帖》"
+      },
+      {
+        "label": "B",
+        "text": "《伯远帖》"
+      },
+      {
+        "label": "C",
+        "text": "《中秋帖》"
+      },
+      {
+        "label": "D",
+        "text": "《快雪时晴帖》"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": 113,
+    "section": "8.3 二王行草（下）",
+    "type": "multi",
+    "question": "属于王羲之草书帖的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《上虞帖》"
+      },
+      {
+        "label": "B",
+        "text": "《寒切帖》"
+      },
+      {
+        "label": "C",
+        "text": "《十七帖》"
+      },
+      {
+        "label": "D",
+        "text": "《绛帖》"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": 114,
+    "section": "8.3 二王行草（下）",
+    "type": "judge",
+    "question": "飞白最早是由汉代的蔡邕提出的。（ ）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 115,
+    "section": "8.3 二王行草（下）",
+    "type": "judge",
+    "question": "米芾是南北朝著名的大书法家。（ ）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 116,
+    "section": "9.1 六朝书艺",
+    "type": "single",
+    "question": "“南朝四百八十寺，多少楼台烟雨中”，描述的是（）兴盛的一个状况。",
+    "options": [
+      {
+        "label": "A",
+        "text": "伊斯兰教"
+      },
+      {
+        "label": "B",
+        "text": "道教"
+      },
+      {
+        "label": "C",
+        "text": "佛教"
+      },
+      {
+        "label": "D",
+        "text": "基督教"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 117,
+    "section": "9.1 六朝书艺",
+    "type": "single",
+    "question": "（）是《古今书评》的作者。",
+    "options": [
+      {
+        "label": "A",
+        "text": "袁昂"
+      },
+      {
+        "label": "B",
+        "text": "王愔"
+      },
+      {
+        "label": "C",
+        "text": "王僧虞"
+      },
+      {
+        "label": "D",
+        "text": "虞和"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 118,
+    "section": "9.1 六朝书艺",
+    "type": "multi",
+    "question": "以下属于方笔魏碑的代表作是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "高贞碑"
+      },
+      {
+        "label": "B",
+        "text": "《张猛龙碑》"
+      },
+      {
+        "label": "C",
+        "text": "《始平公造像》"
+      },
+      {
+        "label": "D",
+        "text": "《张玄墓志》"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": 119,
+    "section": "9.1 六朝书艺",
+    "type": "judge",
+    "question": "永字八法就是总结了永字八种笔画的写法。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 120,
+    "section": "9.1 六朝书艺",
+    "type": "judge",
+    "question": "北方的行书统称为北碑。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 121,
+    "section": "10.1 隋杨楷书",
+    "type": "single",
+    "question": "隋朝碑志的代表作不包括（）",
+    "options": [
+      {
+        "label": "A",
+        "text": "《苏孝慈碑》"
+      },
+      {
+        "label": "B",
+        "text": "《龙藏寺碑》"
+      },
+      {
+        "label": "C",
+        "text": "《董美人碑》"
+      },
+      {
+        "label": "D",
+        "text": "《五人墓碑记》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 122,
+    "section": "10.1 隋杨楷书",
+    "type": "single",
+    "question": "在（）时期，书法艺术史达到第二个高峰。",
+    "options": [
+      {
+        "label": "A",
+        "text": "春秋战国时代"
+      },
+      {
+        "label": "B",
+        "text": "唐朝"
+      },
+      {
+        "label": "C",
+        "text": "魏晋时代"
+      },
+      {
+        "label": "D",
+        "text": "南北朝时代"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 123,
+    "section": "10.1 隋杨楷书",
+    "type": "single",
+    "question": "楷书四大家中不是唐朝人的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "赵孟頫"
+      },
+      {
+        "label": "B",
+        "text": "欧阳询"
+      },
+      {
+        "label": "C",
+        "text": "柳公权"
+      },
+      {
+        "label": "D",
+        "text": "颜真卿"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 124,
+    "section": "10.1 隋杨楷书",
+    "type": "judge",
+    "question": "碑志楷书在隋代呈现出一种过渡的样态。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 125,
+    "section": "10.1 隋杨楷书",
+    "type": "judge",
+    "question": "楷书又分为小楷和大楷。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 126,
+    "section": "10.2 欧颜柳赵（上）",
+    "type": "single",
+    "question": "（）是褚遂良的代表作（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《唐人书评》"
+      },
+      {
+        "label": "B",
+        "text": "《九成宫碑》"
+      },
+      {
+        "label": "C",
+        "text": "《梦奠帖》"
+      },
+      {
+        "label": "D",
+        "text": "阴符经"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 127,
+    "section": "10.2 欧颜柳赵（上）",
+    "type": "single",
+    "question": "下面不是对欧阳询书法特点的概括的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "险"
+      },
+      {
+        "label": "B",
+        "text": "严"
+      },
+      {
+        "label": "C",
+        "text": "偏"
+      },
+      {
+        "label": "D",
+        "text": "绝"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 128,
+    "section": "10.2 欧颜柳赵（上）",
+    "type": "single",
+    "question": "欧阳询的书法代表作不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《道因法师碑》"
+      },
+      {
+        "label": "B",
+        "text": "《皇甫诞碑》"
+      },
+      {
+        "label": "C",
+        "text": "《虞恭公碑》"
+      },
+      {
+        "label": "D",
+        "text": "《划度寺碑》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 129,
+    "section": "10.2 欧颜柳赵（上）",
+    "type": "judge",
+    "question": "《孔子庙堂碑》是虞世南的行书代表作。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 130,
+    "section": "10.2 欧颜柳赵（上）",
+    "type": "judge",
+    "question": "褚遂良的书写笔法变化多端。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 131,
+    "section": "10.3 欧颜柳赵（中）",
+    "type": "single",
+    "question": "薛稷的代表作是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《岳麓寺碑》"
+      },
+      {
+        "label": "B",
+        "text": "《叶有道碑》"
+      },
+      {
+        "label": "C",
+        "text": "《李思训碑》"
+      },
+      {
+        "label": "D",
+        "text": "《信行禅师碑》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 132,
+    "section": "10.3 欧颜柳赵（中）",
+    "type": "single",
+    "question": "有“晚擅出蓝”之誉的是（）的书法。",
+    "options": [
+      {
+        "label": "A",
+        "text": "李北海"
+      },
+      {
+        "label": "B",
+        "text": "虞世南"
+      },
+      {
+        "label": "C",
+        "text": "陆柬之"
+      },
+      {
+        "label": "D",
+        "text": "张旭"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 133,
+    "section": "10.3 欧颜柳赵（中）",
+    "type": "single",
+    "question": "中国书法史上的巅峰之作是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《祭侄文稿》"
+      },
+      {
+        "label": "B",
+        "text": "《多宝塔碑》"
+      },
+      {
+        "label": "C",
+        "text": "《大堂中兴颂》"
+      },
+      {
+        "label": "D",
+        "text": "《颜家庙碑》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 134,
+    "section": "10.3 欧颜柳赵（中）",
+    "type": "judge",
+    "question": "薛稷的书写笔画对后世的瘦金体有很大影响。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 135,
+    "section": "10.3 欧颜柳赵（中）",
+    "type": "judge",
+    "question": "陆机被称为唐代书法艺术史上贡献最大的人。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 136,
+    "section": "10.4 欧颜柳赵（下）",
+    "type": "single",
+    "question": "柳公权的代表作不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《神策军碑》"
+      },
+      {
+        "label": "B",
+        "text": "《金刚经》"
+      },
+      {
+        "label": "C",
+        "text": "《玄秘塔碑》"
+      },
+      {
+        "label": "D",
+        "text": "《圣母帖》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 137,
+    "section": "10.4 欧颜柳赵（下）",
+    "type": "single",
+    "question": "（）不是对柳体特点的概括。",
+    "options": [
+      {
+        "label": "A",
+        "text": "挺拔"
+      },
+      {
+        "label": "B",
+        "text": "豪迈"
+      },
+      {
+        "label": "C",
+        "text": "俊俏"
+      },
+      {
+        "label": "D",
+        "text": "瘦硬"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 138,
+    "section": "10.4 欧颜柳赵（下）",
+    "type": "single",
+    "question": "后世对（）的书法有“颜筋柳骨”的赞誉。",
+    "options": [
+      {
+        "label": "A",
+        "text": "柳公权"
+      },
+      {
+        "label": "B",
+        "text": "虞世南"
+      },
+      {
+        "label": "C",
+        "text": "褚遂良"
+      },
+      {
+        "label": "D",
+        "text": "欧阳询"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 139,
+    "section": "10.4 欧颜柳赵（下）",
+    "type": "judge",
+    "question": "可以用外进内松来形容柳体词的结构。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 140,
+    "section": "10.4 欧颜柳赵（下）",
+    "type": "judge",
+    "question": "释怀素是唐代著名的草书家之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 141,
+    "section": "10.5 唐人篆隶",
+    "type": "single",
+    "question": "被称为“小李杜”的“李”是指（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "李白"
+      },
+      {
+        "label": "B",
+        "text": "李清照"
+      },
+      {
+        "label": "C",
+        "text": "李贺"
+      },
+      {
+        "label": "D",
+        "text": "李商隐"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 142,
+    "section": "10.5 唐人篆隶",
+    "type": "single",
+    "question": "“古不乖时，今不同弊”的书法观是（）提出的，这为书法美学理论奠定了基础。",
+    "options": [
+      {
+        "label": "A",
+        "text": "张怀瓘"
+      },
+      {
+        "label": "B",
+        "text": "李阳冰"
+      },
+      {
+        "label": "C",
+        "text": "孙过庭"
+      },
+      {
+        "label": "D",
+        "text": "张彦远"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 143,
+    "section": "10.5 唐人篆隶",
+    "type": "single",
+    "question": "张怀瓘的著作不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《历代名画记》"
+      },
+      {
+        "label": "B",
+        "text": "《书估》"
+      },
+      {
+        "label": "C",
+        "text": "《书仪》"
+      },
+      {
+        "label": "D",
+        "text": "《书断》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 144,
+    "section": "10.5 唐人篆隶",
+    "type": "judge",
+    "question": "李阳冰是位唐代著名的篆书大家。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 145,
+    "section": "10.5 唐人篆隶",
+    "type": "judge",
+    "question": "《书谱》不是用楷书写成的。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 146,
+    "section": "11.1 承前启后",
+    "type": "single",
+    "question": "（）这一书体的的特点是介于行楷之间。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《夏热帖》"
+      },
+      {
+        "label": "B",
+        "text": "《三坟记》"
+      },
+      {
+        "label": "C",
+        "text": "《城隍庙碑记》"
+      },
+      {
+        "label": "D",
+        "text": "《韭花帖》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 147,
+    "section": "11.1 承前启后",
+    "type": "single",
+    "question": "（）的经典之一是《神仙起居法》。",
+    "options": [
+      {
+        "label": "A",
+        "text": "佛家"
+      },
+      {
+        "label": "B",
+        "text": "道家"
+      },
+      {
+        "label": "C",
+        "text": "儒家"
+      },
+      {
+        "label": "D",
+        "text": "法家"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 148,
+    "section": "11.1 承前启后",
+    "type": "single",
+    "question": "“问君能有几多愁，恰似一江春水向东流”，这句话出自（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《虞美人》"
+      },
+      {
+        "label": "B",
+        "text": "《法书要录》"
+      },
+      {
+        "label": "C",
+        "text": "《书谱》"
+      },
+      {
+        "label": "D",
+        "text": "《文字论》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 149,
+    "section": "11.1 承前启后",
+    "type": "judge",
+    "question": "徐铉是位五代时期著名的文学家和草书家。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 150,
+    "section": "11.1 承前启后",
+    "type": "judge",
+    "question": "被称为杨少师和杨疯子的人是杨凝世。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 151,
+    "section": "12.1 北宋文风",
+    "type": "single",
+    "question": "李建中的书法墨迹不包括（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《土母帖》"
+      },
+      {
+        "label": "B",
+        "text": "《贵宅帖》"
+      },
+      {
+        "label": "C",
+        "text": "《同年帖》"
+      },
+      {
+        "label": "D",
+        "text": "《大观帖》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 152,
+    "section": "12.1 北宋文风",
+    "type": "single",
+    "question": "宋代书法家（）的代表作是《书史》。",
+    "options": [
+      {
+        "label": "A",
+        "text": "苏轼"
+      },
+      {
+        "label": "B",
+        "text": "米芾"
+      },
+      {
+        "label": "C",
+        "text": "黄庭坚"
+      },
+      {
+        "label": "D",
+        "text": "蔡襄"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 153,
+    "section": "12.1 北宋文风",
+    "type": "single",
+    "question": "（）体现了宋代书法趋势。",
+    "options": [
+      {
+        "label": "A",
+        "text": "趋时贵书"
+      },
+      {
+        "label": "B",
+        "text": "帖学减弱"
+      },
+      {
+        "label": "C",
+        "text": "名家辈出"
+      },
+      {
+        "label": "D",
+        "text": "达到书法的高峰"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 154,
+    "section": "12.1 北宋文风",
+    "type": "judge",
+    "question": "《绛帖》属于宋代的碑帖。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 155,
+    "section": "12.1 北宋文风",
+    "type": "judge",
+    "question": "“帖学”的出现没有带来积极意义。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 156,
+    "section": "12.2 苏黄米蔡（上）",
+    "type": "single",
+    "question": "写楷书的宋代四大家主要是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "苏轼"
+      },
+      {
+        "label": "B",
+        "text": "黄庭坚"
+      },
+      {
+        "label": "C",
+        "text": "米芾"
+      },
+      {
+        "label": "D",
+        "text": "蔡襄"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 157,
+    "section": "12.2 苏黄米蔡（上）",
+    "type": "single",
+    "question": "苏轼是宋代（）书风的提倡者之一。",
+    "options": [
+      {
+        "label": "A",
+        "text": "尚姿"
+      },
+      {
+        "label": "B",
+        "text": "尚意"
+      },
+      {
+        "label": "C",
+        "text": "尚韵"
+      },
+      {
+        "label": "D",
+        "text": "尚法"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 158,
+    "section": "12.2 苏黄米蔡（上）",
+    "type": "single",
+    "question": "（）不属于我们通常说的“三苏”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "苏过"
+      },
+      {
+        "label": "B",
+        "text": "苏轼"
+      },
+      {
+        "label": "C",
+        "text": "苏洵"
+      },
+      {
+        "label": "D",
+        "text": "苏辙"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 159,
+    "section": "12.2 苏黄米蔡（上）",
+    "type": "judge",
+    "question": "苏轼不在“唐宋八大家”之列。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 160,
+    "section": "12.2 苏黄米蔡（上）",
+    "type": "judge",
+    "question": "苏轼是以婉约派为主要书写风格的词人。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 161,
+    "section": "12.3 苏黄米蔡（中）",
+    "type": "single",
+    "question": "（）不属于“苏门四学士”（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "黄庭坚"
+      },
+      {
+        "label": "B",
+        "text": "秦观"
+      },
+      {
+        "label": "C",
+        "text": "张磊"
+      },
+      {
+        "label": "D",
+        "text": "蔡襄"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 162,
+    "section": "12.3 苏黄米蔡（中）",
+    "type": "single",
+    "question": "（）的代表作是《书史》。",
+    "options": [
+      {
+        "label": "A",
+        "text": "苏辙"
+      },
+      {
+        "label": "B",
+        "text": "米芾"
+      },
+      {
+        "label": "C",
+        "text": "黄庭坚"
+      },
+      {
+        "label": "D",
+        "text": "周越"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 163,
+    "section": "12.3 苏黄米蔡（中）",
+    "type": "single",
+    "question": "（）是黄庭坚草书的代表作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《花气熏人帖》"
+      },
+      {
+        "label": "B",
+        "text": "《松风阁诗》"
+      },
+      {
+        "label": "C",
+        "text": "《虹县诗》"
+      },
+      {
+        "label": "D",
+        "text": "黄州寒食试卷跋"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 164,
+    "section": "12.3 苏黄米蔡（中）",
+    "type": "judge",
+    "question": "《跋怀素书后》是苏洵的代表作之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 165,
+    "section": "12.3 苏黄米蔡（中）",
+    "type": "judge",
+    "question": "黄庭坚创立了江西诗派。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 166,
+    "section": "12.4 苏黄米蔡（下）",
+    "type": "single",
+    "question": "（）四大家影响最大的是米芾。",
+    "options": [
+      {
+        "label": "A",
+        "text": "清"
+      },
+      {
+        "label": "B",
+        "text": "唐"
+      },
+      {
+        "label": "C",
+        "text": "明"
+      },
+      {
+        "label": "D",
+        "text": "宋"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 167,
+    "section": "12.4 苏黄米蔡（下）",
+    "type": "single",
+    "question": "（）被世称为“小米”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "米芾"
+      },
+      {
+        "label": "B",
+        "text": "米友仁"
+      },
+      {
+        "label": "C",
+        "text": "欧阳询"
+      },
+      {
+        "label": "D",
+        "text": "王献之"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 168,
+    "section": "12.4 苏黄米蔡（下）",
+    "type": "single",
+    "question": "（）不属于蔡京的代表作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《行书对联》"
+      },
+      {
+        "label": "B",
+        "text": "《节夫帖》"
+      },
+      {
+        "label": "C",
+        "text": "《听琴图题诗》"
+      },
+      {
+        "label": "D",
+        "text": "《十八学士图跋》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 169,
+    "section": "12.4 苏黄米蔡（下）",
+    "type": "judge",
+    "question": "宋代是一个书法艺术以及文学艺术发展都很衰微的时代。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 170,
+    "section": "12.4 苏黄米蔡（下）",
+    "type": "judge",
+    "question": "瘦金体是宋徽宗自创的一种新书体。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 171,
+    "section": "13.1 赵俞康鲜",
+    "type": "single",
+    "question": "（）是赵绘画的传世名作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《草书心经》"
+      },
+      {
+        "label": "B",
+        "text": "《跋文赋》"
+      },
+      {
+        "label": "C",
+        "text": "《急就章》"
+      },
+      {
+        "label": "D",
+        "text": "《鹊华秋色图》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 172,
+    "section": "13.1 赵俞康鲜",
+    "type": "single",
+    "question": "元朝的是（）是“楷书四大家”之一。",
+    "options": [
+      {
+        "label": "A",
+        "text": "柳公权"
+      },
+      {
+        "label": "B",
+        "text": "颜真卿"
+      },
+      {
+        "label": "C",
+        "text": "赵孟頫"
+      },
+      {
+        "label": "D",
+        "text": "欧阳询"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 173,
+    "section": "13.1 赵俞康鲜",
+    "type": "single",
+    "question": "《汲黯传》是学习（）的一个范本。",
+    "options": [
+      {
+        "label": "A",
+        "text": "小楷"
+      },
+      {
+        "label": "B",
+        "text": "隶书"
+      },
+      {
+        "label": "C",
+        "text": "行书"
+      },
+      {
+        "label": "D",
+        "text": "草书"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 174,
+    "section": "13.1 赵俞康鲜",
+    "type": "judge",
+    "question": "杨维桢诗风奇诡，文字奇古，因而被称为铁崖体。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 175,
+    "section": "13.1 赵俞康鲜",
+    "type": "judge",
+    "question": "两宋书法的精华集中在南宋。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 176,
+    "section": "14.1 征明其昌",
+    "type": "single",
+    "question": "（）不在明代所说的“三杨”之列。",
+    "options": [
+      {
+        "label": "A",
+        "text": "杨荣"
+      },
+      {
+        "label": "B",
+        "text": "杨士奇"
+      },
+      {
+        "label": "C",
+        "text": "杨溥"
+      },
+      {
+        "label": "D",
+        "text": "杨凌"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 177,
+    "section": "14.1 征明其昌",
+    "type": "single",
+    "question": "（）是近代著名的书法理论家丁文隽的代表作。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《行书册页》"
+      },
+      {
+        "label": "B",
+        "text": "《书法经论》"
+      },
+      {
+        "label": "C",
+        "text": "《论书语》"
+      },
+      {
+        "label": "D",
+        "text": "《金农漆书》"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 178,
+    "section": "14.1 征明其昌",
+    "type": "single",
+    "question": "“晋人书取韵，唐人书取法，宋人书取意”，这个观点是（）提出来的。",
+    "options": [
+      {
+        "label": "A",
+        "text": "董其昌"
+      },
+      {
+        "label": "B",
+        "text": "宋克"
+      },
+      {
+        "label": "C",
+        "text": "张瑞图"
+      },
+      {
+        "label": "D",
+        "text": "朴茂"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 179,
+    "section": "14.1 征明其昌",
+    "type": "judge",
+    "question": "明代已经不盛行帖学了。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 180,
+    "section": "14.1 征明其昌",
+    "type": "judge",
+    "question": "郑板桥是明代晚期最著名的书法大家。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 181,
+    "section": "14.2 枝山瑞图",
+    "type": "single",
+    "question": "（）是唐伯虎的作品。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《伯远帖》"
+      },
+      {
+        "label": "B",
+        "text": "《赤壁赋》"
+      },
+      {
+        "label": "C",
+        "text": "《中秋帖》"
+      },
+      {
+        "label": "D",
+        "text": "《漫兴诗稿》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 182,
+    "section": "14.2 枝山瑞图",
+    "type": "single",
+    "question": "（）不属于王充的作品。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《送阵子龄会试》"
+      },
+      {
+        "label": "B",
+        "text": "《西苑诗》"
+      },
+      {
+        "label": "C",
+        "text": "《快雪时请帖》"
+      },
+      {
+        "label": "D",
+        "text": "《游包山集》"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 183,
+    "section": "14.2 枝山瑞图",
+    "type": "single",
+    "question": "以下不是“吴中四才子”的是（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "张瑞图"
+      },
+      {
+        "label": "B",
+        "text": "祝允明"
+      },
+      {
+        "label": "C",
+        "text": "文徽明"
+      },
+      {
+        "label": "D",
+        "text": "徐祯卿"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 184,
+    "section": "14.2 枝山瑞图",
+    "type": "judge",
+    "question": "徐祯卿发明了一种用笔方法，叫金刚杵。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 185,
+    "section": "14.2 枝山瑞图",
+    "type": "judge",
+    "question": "宋克不是明代初期闻名于书坛的书法家“三宋二沈”之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 186,
+    "section": "15.1 中兴尚变",
+    "type": "single",
+    "question": "（）不是清代晚期的书法家。",
+    "options": [
+      {
+        "label": "A",
+        "text": "赵之谦"
+      },
+      {
+        "label": "B",
+        "text": "康有为"
+      },
+      {
+        "label": "C",
+        "text": "何绍基"
+      },
+      {
+        "label": "D",
+        "text": "王充"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 187,
+    "section": "15.1 中兴尚变",
+    "type": "single",
+    "question": "（）的文号是“八大山人”。",
+    "options": [
+      {
+        "label": "A",
+        "text": "张裕钊"
+      },
+      {
+        "label": "B",
+        "text": "吴昌硕"
+      },
+      {
+        "label": "C",
+        "text": "朱耷"
+      },
+      {
+        "label": "D",
+        "text": "金农"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 188,
+    "section": "15.1 中兴尚变",
+    "type": "single",
+    "question": "被称为“清初第一写家”的是（）的书法。",
+    "options": [
+      {
+        "label": "A",
+        "text": "傅山"
+      },
+      {
+        "label": "B",
+        "text": "郑板桥"
+      },
+      {
+        "label": "C",
+        "text": "刘墉"
+      },
+      {
+        "label": "D",
+        "text": "王文治"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 189,
+    "section": "15.1 中兴尚变",
+    "type": "judge",
+    "question": "傅山的书法形式主要是楷书。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 190,
+    "section": "15.1 中兴尚变",
+    "type": "judge",
+    "question": "郑板桥是“诗书画三绝”。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 191,
+    "section": "15.2 碑学大成",
+    "type": "single",
+    "question": "“浓墨宰相，淡墨探花”，指的是刘墉和（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "何绍基"
+      },
+      {
+        "label": "B",
+        "text": "阮元"
+      },
+      {
+        "label": "C",
+        "text": "邓石如"
+      },
+      {
+        "label": "D",
+        "text": "王文治"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 192,
+    "section": "15.2 碑学大成",
+    "type": "single",
+    "question": "漆书是（）提出的一种独特的书体。",
+    "options": [
+      {
+        "label": "A",
+        "text": "郑板桥"
+      },
+      {
+        "label": "B",
+        "text": "金农"
+      },
+      {
+        "label": "C",
+        "text": "刘墉"
+      },
+      {
+        "label": "D",
+        "text": "赵之谦"
+      }
+    ],
+    "answer": "B"
+  },
+  {
+    "id": 193,
+    "section": "15.2 碑学大成",
+    "type": "single",
+    "question": "（）是郑板桥的代表作之一。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《新修城隍庙碑》"
+      },
+      {
+        "label": "B",
+        "text": "《金农漆书》"
+      },
+      {
+        "label": "C",
+        "text": "《行书东坡文》"
+      },
+      {
+        "label": "D",
+        "text": "《行书对联》"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 194,
+    "section": "15.2 碑学大成",
+    "type": "judge",
+    "question": "金农不是扬州八怪之一。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 195,
+    "section": "15.2 碑学大成",
+    "type": "judge",
+    "question": "中国科举制度在殿试中取得进士第二名叫做探花。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "X"
+  },
+  {
+    "id": 196,
+    "section": "15.3 返本开新",
+    "type": "single",
+    "question": "中国书法史上很著名的一个书法理论著作是康有为的（）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "《艺舟双楫》"
+      },
+      {
+        "label": "B",
+        "text": "《论书语》"
+      },
+      {
+        "label": "C",
+        "text": "《行书册页》"
+      },
+      {
+        "label": "D",
+        "text": "《广艺舟双楫》"
+      }
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 197,
+    "section": "15.3 返本开新",
+    "type": "single",
+    "question": "（）的代表作是《论书语》。",
+    "options": [
+      {
+        "label": "A",
+        "text": "包世臣"
+      },
+      {
+        "label": "B",
+        "text": "吴昌硕"
+      },
+      {
+        "label": "C",
+        "text": "孙伯翔"
+      },
+      {
+        "label": "D",
+        "text": "赵之谦"
+      }
+    ],
+    "answer": "C"
+  },
+  {
+    "id": 198,
+    "section": "15.3 返本开新",
+    "type": "single",
+    "question": "楷书则主要包括（）和魏碑。",
+    "options": [
+      {
+        "label": "A",
+        "text": "唐楷"
+      },
+      {
+        "label": "B",
+        "text": "宋楷"
+      },
+      {
+        "label": "C",
+        "text": "明楷"
+      },
+      {
+        "label": "D",
+        "text": "清楷"
+      }
+    ],
+    "answer": "A"
+  },
+  {
+    "id": 199,
+    "section": "15.3 返本开新",
+    "type": "judge",
+    "question": "吴昌硕是清末著名的书画家。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  },
+  {
+    "id": 200,
+    "section": "15.3 返本开新",
+    "type": "judge",
+    "question": "康有为提倡碑学。（）",
+    "options": [
+      {
+        "label": "√",
+        "text": "正确"
+      },
+      {
+        "label": "X",
+        "text": "错误"
+      }
+    ],
+    "answer": "√"
+  }
+]

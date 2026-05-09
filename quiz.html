@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#b22222">
+<link rel="manifest" href="manifest.json">
+<title>答题练习</title>
+<style>
+/* ===== THEME ===== */
+:root,[data-theme="light"]{
+--bg:#f5f0e8;--card:#fff;--text:#2c2416;--t2:#555;--t3:#999;--border:#e0d8c8;
+--red:#b22222;--rl:#fdf0f0;--rb:#fff5f5;
+--green:#2e7d32;--gl:#e8f5e9;
+--blue:#1565c0;--bl:#e3f2fd;
+--orange:#e65100;--ol:#fff3e0;
+--gold:#8b6914;--hbg:#1a1a1a;--htx:#d4b896;
+--btn2:#e8e0d0;--btn2h:#d8ceb8;
+--shadow:0 2px 12px rgba(0,0,0,.08);
+}
+[data-theme="dark"]{
+--bg:#1a1a1a;--card:#252525;--text:#ddd;--t2:#aaa;--t3:#777;--border:#3a3a3a;
+--red:#e05555;--rl:#3a2020;--rb:#2a1a1a;
+--green:#4caf50;--gl:#1a2e1a;
+--blue:#64b5f6;--bl:#1a2530;
+--orange:#ff9800;--ol:#2a2015;
+--gold:#c9a84c;--hbg:#111;--htx:#c9a84c;
+--btn2:#3a3a3a;--btn2h:#4a4a4a;
+--shadow:0 2px 12px rgba(0,0,0,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent;transition:background .3s}
+
+/* ===== HEADER BAR ===== */
+.hdr{background:linear-gradient(135deg,var(--hbg),#2d2d2d);color:var(--htx);padding:0 16px;border-bottom:3px solid var(--red);display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:50}
+.hdr .hdr-left{width:60px;flex-shrink:0}
+.hdr .hdr-mid{flex:1;text-align:center;font-size:16px;letter-spacing:2px}
+.hdr .hdr-right{width:60px;flex-shrink:0;text-align:right}
+.hdr .hdr-btn{background:none;border:1px solid rgba(255,255,255,.3);color:var(--htx);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap}
+
+/* Container */
+.ctn{max-width:760px;margin:0 auto;padding:14px}
+
+/* Cards */
+.card{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:20px;margin-bottom:12px;transition:background .3s}
+
+/* Buttons */
+.btn{display:inline-block;padding:11px 24px;border:none;border-radius:10px;font-size:14px;cursor:pointer;text-align:center;letter-spacing:1px;transition:all .15s;touch-action:manipulation;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--red);color:#fff}.btn-p:hover{opacity:.85}
+.btn-o{background:transparent;color:var(--red);border:2px solid var(--red)}.btn-o:hover{background:var(--rl)}
+.btn-g{background:var(--btn2);color:var(--t2)}.btn-g:hover{background:var(--btn2h)}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:7px}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn-full{width:100%}
+
+/* Badge */
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:bold}
+.badge.s{background:var(--bl);color:var(--blue)}
+.badge.m{background:var(--ol);color:var(--orange)}
+.badge.j{background:var(--gl);color:var(--green)}
+
+/* Bank selector */
+.bank-list{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.bank-opt{display:flex;align-items:center;padding:12px 14px;border:2px solid var(--border);border-radius:10px;cursor:pointer;background:var(--card);transition:.15s;font-size:14px}
+.bank-opt:hover,.bank-opt.on{border-color:var(--red);background:var(--rl)}
+.bank-dot{width:20px;height:20px;border-radius:50%;border:2px solid #ccc;margin-right:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s}
+.bank-opt.on .bank-dot{border-color:var(--red)}
+.bank-opt.on .bank-dot::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--red)}
+.bank-name{font-weight:bold;font-size:14px}
+.bank-stat{font-size:11px;color:var(--t3);margin-top:1px}
+
+/* Settings */
+.grid2{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.grid2 .g2i{flex:1;min-width:90px}
+.grid2 label{display:block;font-size:11px;color:var(--t3);margin-bottom:3px}
+.grid2 select{width:100%;padding:8px 10px;border:2px solid var(--border);border-radius:8px;font-size:13px;background:var(--card);color:var(--text)}
+.ch-toggle{font-size:12px;color:var(--red);cursor:pointer;display:inline-block;margin-bottom:6px}
+.ch-panel{display:none;max-height:180px;overflow-y:auto;margin-bottom:8px;padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.ch-panel.show{display:block}
+.ch-panel label{display:flex;align-items:center;padding:4px 0;font-size:12px;cursor:pointer;color:var(--t2)}
+.ch-panel input[type=checkbox]{margin-right:8px;accent-color:var(--red)}
+
+/* Toggle */
+.tgl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2)}
+.tgl-knob{width:40px;height:22px;background:#ccc;border-radius:11px;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
+.tgl-knob.on{background:var(--red)}
+.tgl-knob::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tgl-knob.on::after{left:20px}
+
+/* Progress */
+.prog{background:var(--border);border-radius:8px;height:5px;margin-bottom:6px;overflow:hidden}
+.prog-fill{background:var(--red);height:100%;border-radius:8px;transition:width .3s}
+.prog-info{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:6px}
+
+/* Timer */
+.gtimer{font-size:13px;color:var(--red);font-weight:bold;text-align:right;margin-bottom:4px}
+.gtimer.warn{animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* Per-q timer */
+.qt{height:4px;background:var(--border);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.qt-fill{height:100%;background:var(--green);border-radius:2px;transition:width 1s linear}
+.qt-fill.warn{background:#f44336}
+
+/* Question */
+.qsec{font-size:11px;color:var(--t3);margin-bottom:2px}
+.qtxt{font-size:16px;line-height:1.8;margin-bottom:14px;word-break:break-word}
+.qbm{float:right;font-size:22px;cursor:pointer;color:#ccc;line-height:1;user-select:none}
+.qbm.on{color:#f4b400}
+
+/* Options */
+.opt-list{list-style:none}
+.opt-item{display:flex;align-items:flex-start;padding:12px 14px;margin-bottom:7px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:.12s;font-size:14px;line-height:1.6;word-break:break-word;touch-action:manipulation}
+.opt-item:hover{border-color:var(--red);background:var(--rb)}
+.opt-item.sel{border-color:var(--red);background:var(--rl)}
+.opt-lbl{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:var(--btn2);margin-right:10px;flex-shrink:0;font-weight:bold;font-size:12px;transition:.15s}
+.opt-item.sel .opt-lbl{background:var(--red);color:#fff}
+
+/* Feedback states */
+.opt-item.ok{border-color:var(--green)!important;background:var(--gl)!important;animation:pulse .4s}
+.opt-item.ok .opt-lbl{background:var(--green)!important;color:#fff!important}
+.opt-item.err{border-color:#c62828!important;background:#ffebee!important;animation:shake .4s}
+.opt-item.err .opt-lbl{background:#c62828!important;color:#fff!important}
+.opt-item.rev{border-color:var(--green);background:var(--gl);opacity:.7}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.fb{text-align:center;padding:8px;border-radius:8px;font-size:14px;font-weight:bold;margin-top:10px;display:none}
+.fb.show{display:block}
+.fb.ri{background:var(--gl);color:var(--green)}
+.fb.er{background:var(--rl);color:var(--red)}
+
+/* Result hero */
+.hero{text-align:center;padding:32px 20px}
+.hero h2{font-size:20px;margin-bottom:16px}
+.hero .ring{width:110px;height:110px;border-radius:50%;border:5px solid var(--red);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:32px;font-weight:bold;color:var(--red);margin-bottom:12px}
+.hero .ring em{font-size:12px;color:var(--t3);font-weight:normal;font-style:normal}
+.hero .sub{font-size:14px;color:var(--t2);line-height:2}
+
+/* Action grid */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.act-grid .btn{min-width:0}
+
+/* Wrong item */
+.witem{background:var(--card);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);border-left:4px solid var(--red)}
+.witem .whd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:4px}
+.witem .wsec{font-size:10px;color:var(--t3)}
+.witem .wq{font-size:14px;line-height:1.7;margin-bottom:4px}
+.witem .wopt{font-size:11px;color:var(--t3);margin-bottom:4px}
+.wu{color:#c62828;font-weight:bold}.wc{color:var(--green);font-weight:bold}
+
+/* History */
+.hitem{background:var(--card);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;cursor:pointer;flex-wrap:wrap;gap:8px}
+.hitem:hover{background:var(--rb)}
+.hinfo{flex:1;min-width:0}
+.hd{font-size:11px;color:var(--t3)}
+.hn{font-size:14px;font-weight:bold}
+.hs{font-size:11px;color:var(--t2);margin-top:2px}
+.hr{font-size:22px;font-weight:bold}
+.hr.good{color:var(--green)}.hr.mid{color:var(--orange)}.hr.bad{color:var(--red)}
+
+/* Stats */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:14px}
+.scard{background:var(--card);border-radius:10px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.scard .v{font-size:26px;font-weight:bold;color:var(--red)}
+.scard .l{font-size:11px;color:var(--t3);margin-top:3px}
+.cwrap{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+
+/* BM card */
+.bmcard{background:var(--card);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);border-left:4px solid #f4b400}
+
+/* Empty */
+.empt{text-align:center;padding:40px 16px;color:var(--t3)}
+.empt .ic{font-size:40px;margin-bottom:8px}
+.empt p{font-size:13px}
+
+/* Modal */
+.mdl-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;justify-content:center;align-items:center;padding:16px}
+.mdl-bg.show{display:flex}
+.mdl{background:var(--card);border-radius:16px;padding:26px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.2);color:var(--text)}
+.mdl h3{font-size:18px;margin-bottom:12px}
+.mdl .st{font-size:14px;margin:3px 0;color:var(--t2)}
+.mdl .st b{color:var(--red)}
+.mdl .mbtn{display:flex;gap:8px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+
+/* Group header */
+.grp-hd{font-size:14px;color:var(--red);margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--rl)}
+
+/* Section title */
+.sec-tl{font-size:14px;color:var(--gold);margin-bottom:10px;padding:0 4px}
+
+/* Print */
+@media print{
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hdr,.btn,.nav-r,.gtimer,.prog,.prog-info,.qbm,.fb,.qt{display:none!important}
+.ctn{max-width:100%;padding:0}
+.card,.witem,.bmcard{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+.witem{border-left:4px solid #c62828}
+}
+
+/* Responsive */
+@media(max-width:500px){
+.ctn{padding:8px}.card{padding:14px}
+.hdr .hdr-mid{font-size:14px;letter-spacing:1px}
+.hdr .hdr-btn{padding:3px 8px;font-size:10px}
+.hdr{height:44px}
+.qtxt{font-size:15px}.opt-item{padding:10px 12px;font-size:13px}
+.opt-lbl{min-width:24px;height:24px;font-size:11px;margin-right:8px}
+.btn{padding:10px 18px;font-size:13px}
+.hero .ring{width:90px;height:90px;font-size:26px}
+.sgrid{grid-template-columns:repeat(2,1fr)}
+.scard .v{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== QUIZ HEADER ===== -->
+<div class="hdr" id="hdr-main">
+  <div class="hdr-left"></div>
+  <div class="hdr-mid" id="hdr-title">答题练习</div>
+  <div class="hdr-right"><button class="hdr-btn" onclick="toggleTheme()">🌓</button></div>
+</div>
+
+<div class="ctn">
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="pg-start">
+  <div class="card" style="padding:16px">
+    <div class="sec-tl">选择题库</div>
+    <div class="bank-list" id="bank-list"></div>
+  </div>
+
+  <div class="card" style="padding:16px">
+    <div class="sec-tl">答题设置</div>
+    <div class="grid2">
+      <div class="g2i"><label>答题模式</label><select id="set-mode" onchange="onModeChange()"><option value="quiz">答题模式</option><option value="browse">背题模式</option><option value="wrong">错题重做</option></select></div>
+      <div class="g2i"><label>题目数量</label><select id="set-count"><option value="0">全部</option><option value="20">20 题</option><option value="50">50 题</option><option value="100" selected>100 题</option></select></div>
+      <div class="g2i"><label>每题限时</label><select id="set-tlimit"><option value="0">不限时</option><option value="15">15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option><option value="90">90 秒</option></select></div>
+    </div>
+    <div class="tgl" style="margin-bottom:8px"><div class="tgl-knob" id="tgl-fb" onclick="this.classList.toggle('on')"></div>即答即判</div>
+    <span class="ch-toggle" onclick="document.getElementById('ch-panel').classList.toggle('show')">▶ 章节筛选</span>
+    <div class="ch-panel" id="ch-panel"><div id="ch-list"></div><div style="margin-top:6px;display:flex;gap:6px"><button class="btn btn-xs btn-g" onclick="selAllCh(true)">全选</button><button class="btn btn-xs btn-g" onclick="selAllCh(false)">全不选</button></div></div>
+    <button class="btn btn-p btn-full" style="margin-top:8px" onclick="startQuiz()">开始答题</button>
+  </div>
+
+  <div class="act-grid">
+    <button class="btn btn-o btn-sm" onclick="navTo('history')">历史记录</button>
+    <button class="btn btn-o btn-sm" onclick="navTo('wrongbook')">错题本</button>
+    <button class="btn btn-o btn-sm" onclick="navTo('bookmarks')">⭐ 收藏夹</button>
+    <button class="btn btn-o btn-sm" onclick="navTo('stats')">学习统计</button>
+  </div>
+</div>
+
+<!-- ==================== QUIZ SCREEN ==================== -->
+<div id="pg-quiz" style="display:none">
+  <div class="gtimer" id="timer">00:00</div>
+  <div class="qt" style="display:none" id="qt"><div class="qt-fill" id="qt-fill" style="width:100%"></div></div>
+  <div class="prog"><div class="prog-fill" id="prog-bar" style="width:0%"></div></div>
+  <div class="prog-info"><span>第 <b id="cx">1</b> / <b id="ct">0</b> 题</span><span>已答 <b id="ca">0</b> 题</span></div>
+
+  <div class="card" id="qcard">
+    <span class="badge" id="qbadge"></span>
+    <span class="qbm" id="qbm" onclick="tglBM()" title="收藏">☆</span>
+    <div class="qsec" id="qsec"></div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="opt-list" id="qopts"></div>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <div class="nav-r" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-g" id="btn-prev" onclick="prevQ()">上一题</button>
+    <button class="btn" style="background:#2c2416;color:#d4b896" onclick="showConfirm()">交卷</button>
+    <button class="btn btn-p" id="btn-next" onclick="nextQ()">下一题</button>
+  </div>
+</div>
+
+<!-- ==================== RESULT SCREEN ==================== -->
+<div id="pg-result" style="display:none">
+  <div class="card hero">
+    <h2>答题完成</h2>
+    <div class="ring"><b id="r-num">0</b><em id="r-pct">/ 0</em></div>
+    <div class="sub">
+      正确 <b style="color:var(--green)" id="r-ok">0</b> 题 &nbsp;|&nbsp;
+      错误 <b style="color:var(--red)" id="r-ng">0</b> 题 &nbsp;|&nbsp;
+      正确率 <b id="r-rate">0%</b> &nbsp;|&nbsp;
+      用时 <b id="r-time">00:00</b>
+    </div>
+  </div>
+
+  <div class="act-grid">
+    <button class="btn btn-p" onclick="showReview()">逐题回顾</button>
+    <button class="btn btn-o" onclick="retakeQuiz()">重新答题</button>
+  </div>
+  <button class="btn btn-g btn-sm btn-full" onclick="printWrongBook()">打印错题</button>
+  <button class="btn btn-o btn-sm btn-full" style="margin-top:8px" onclick="navHome()">返回首页</button>
+
+  <div id="wrong-list" style="margin-top:14px"></div>
+</div>
+
+<!-- ==================== REVIEW SCREEN ==================== -->
+<div id="pg-review" style="display:none">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:4px">
+      <span class="badge" id="rv-badge"></span>
+      <span style="font-size:11px;color:var(--t3)" id="rv-idx"></span>
+      <span style="font-size:14px;font-weight:bold" id="rv-result"></span>
+    </div>
+    <div class="qtxt" id="rv-q"></div>
+    <div class="opt-list" id="rv-opts"></div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+    <button class="btn btn-g" id="btn-rv-prev" onclick="rvMove(-1)">上一题</button>
+    <button class="btn btn-o btn-sm" onclick="navHome()">返回首页</button>
+    <button class="btn btn-p" id="btn-rv-next" onclick="rvMove(1)">下一题</button>
+  </div>
+</div>
+
+<!-- ==================== HISTORY SCREEN ==================== -->
+<div id="pg-history" style="display:none">
+  <div class="sec-tl">历史记录</div>
+  <div id="hlist"></div>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="btn btn-o btn-sm" onclick="navHome()">返回首页</button>
+    <button class="btn btn-g btn-sm" id="btn-clear-h" onclick="clearHistory()" style="display:none">清空记录</button>
+  </div>
+</div>
+
+<!-- ==================== WRONG BOOK SCREEN ==================== -->
+<div id="pg-wrongbook" style="display:none">
+  <div class="sec-tl">错题本</div>
+  <div id="wblist"></div>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="btn btn-o btn-sm" onclick="navHome()">返回首页</button>
+    <button class="btn btn-g btn-sm" id="btn-clear-wb" onclick="clearWrongBook()" style="display:none">清空错题本</button>
+  </div>
+</div>
+
+<!-- ==================== BOOKMARKS SCREEN ==================== -->
+<div id="pg-bookmarks" style="display:none">
+  <div class="sec-tl">⭐ 收藏夹</div>
+  <div id="bmlist"></div>
+  <div style="margin-top:10px"><button class="btn btn-o btn-sm" onclick="navHome()">返回首页</button></div>
+</div>
+
+<!-- ==================== STATS SCREEN ==================== -->
+<div id="pg-stats" style="display:none">
+  <div class="sec-tl">学习统计</div>
+  <div class="sgrid" id="stats-grid"></div>
+  <div class="cwrap"><h4 style="font-size:13px;color:var(--t2);margin-bottom:8px">正确率趋势（近30天）</h4><canvas id="chart-trend" height="200"></canvas></div>
+  <div class="cwrap"><h4 style="font-size:13px;color:var(--t2);margin-bottom:8px">章节错题分布</h4><canvas id="chart-chapter" height="250"></canvas></div>
+  <div style="margin-top:10px"><button class="btn btn-o btn-sm" onclick="navHome()">返回首页</button></div>
+</div>
+
+<!-- ==================== CONFIRM MODAL ==================== -->
+<div class="mdl-bg" id="mdl-confirm">
+  <div class="mdl"><h3>确认交卷？</h3>
+    <div class="st">共 <b id="s-total">0</b> 题</div>
+    <div class="st">已答 <b id="s-done">0</b> 题 · 未答 <b id="s-left">0</b> 题</div>
+    <div class="st" style="font-size:12px;color:var(--t3)">（未答题目将计为错误）</div>
+    <div class="mbtn"><button class="btn btn-g" onclick="hideConfirm()">继续答题</button><button class="btn btn-p" onclick="submitExam()">确认交卷</button></div>
+  </div>
+</div>
+
+<!-- ==================== DETAIL MODAL ==================== -->
+<div class="mdl-bg" id="mdl-detail">
+  <div class="mdl" style="max-width:480px;text-align:left;max-height:80vh;overflow-y:auto">
+    <h3 style="text-align:center">答题详情</h3><div id="detail-content"></div>
+    <div class="mbtn"><button class="btn btn-g" onclick="document.getElementById('mdl-detail').classList.remove('show')">关闭</button></div>
+  </div>
+</div>
+
+</div><!-- /ctn -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const BANKS = [{"name": "中国书法史", "file": "中国书法史.json", "count": 200, "types": {"single": 103, "judge": 80, "multi": 17}, "chapters": ["1.1 书法艺术和书法习字", "1.2 书法自觉和书法意义", "2.1 仓颉说和伏羲说", "2.2 黄河上游文化说", "2.3 黄河中下游文化说", "3.1 千年甲骨的发现之谜", "3.2 甲骨文字的特点（上）", "3.3 甲骨文字的特点（下）", "4.1 殷商金文", "4.2 两周金文", "4.3 诸侯金文", "5.1 小篆的起源", "5.2 方圆笔法", "6.1 隶书起源", "6.2 帛书汉简", "6.3 木犊石碑", "7.1 书法自觉", "7.2 楷书起源", "7.3 行书起源（上）", "7.4 行书起源（下）", "8.1 三草之分", "8.2 二王行草（上）", "8.3 二王行草（下）", "9.1 六朝书艺", "10.1 隋杨楷书", "10.2 欧颜柳赵（上）", "10.3 欧颜柳赵（中）", "10.4 欧颜柳赵（下）", "10.5 唐人篆隶", "11.1 承前启后", "12.1 北宋文风", "12.2 苏黄米蔡（上）", "12.3 苏黄米蔡（中）", "12.4 苏黄米蔡（下）", "13.1 赵俞康鲜", "14.1 征明其昌", "14.2 枝山瑞图", "15.1 中兴尚变", "15.2 碑学大成", "15.3 返本开新"], "questions": [{"id": 1, "section": "1.1 书法艺术和书法习字", "type": "single", "question": "书法定义的要点不包括（）", "options": [{"label": "A", "text": "表现方法"}, {"label": "B", "text": "书写工具"}, {"label": "C", "text": "表现对象"}, {"label": "D", "text": "书写人群"}], "answer": "D"}, {"id": 2, "section": "1.1 书法艺术和书法习字", "type": "single", "question": "中国古代（）的转写就是日本的平假名和片假名。", "options": [{"label": "A", "text": "行书"}, {"label": "B", "text": "楷书"}, {"label": "C", "text": "草书"}, {"label": "D", "text": "隶书"}], "answer": "C"}, {"id": 3, "section": "1.1 书法艺术和书法习字", "type": "single", "question": "不属于汉字文化圈的国家是（）。", "options": [{"label": "A", "text": "阿富汗"}, {"label": "B", "text": "韩国"}, {"label": "C", "text": "日本"}, {"label": "D", "text": "新加坡"}], "answer": "A"}, {"id": 4, "section": "1.1 书法艺术和书法习字", "type": "judge", "question": "从广义上讲，书写文字的方法就是书法。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 5, "section": "1.1 书法艺术和书法习字", "type": "judge", "question": "概念内涵丰富了，外延也会随之扩大。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 6, "section": "1.2 书法自觉和书法意义", "type": "single", "question": "（）时期是书法艺术的自觉时期。", "options": [{"label": "A", "text": "明朝"}, {"label": "B", "text": "唐朝"}, {"label": "C", "text": "西周"}, {"label": "D", "text": "魏晋"}], "answer": "D"}, {"id": 7, "section": "1.2 书法自觉和书法意义", "type": "single", "question": "（）是秦始皇统一中国以后采用的文字。", "options": [{"label": "A", "text": "金文"}, {"label": "B", "text": "小篆"}, {"label": "C", "text": "甲骨文"}, {"label": "D", "text": "汉隶"}], "answer": "B"}, {"id": 8, "section": "1.2 书法自觉和书法意义", "type": "single", "question": "（）早期的考古学文化的代表是仰韶文化。", "options": [{"label": "A", "text": "黄河中上游地区"}, {"label": "B", "text": "山东地区"}, {"label": "C", "text": "黄河中下游"}, {"label": "D", "text": "长江流域地区"}], "answer": "A"}, {"id": 9, "section": "1.2 书法自觉和书法意义", "type": "judge", "question": "书法的历史就是文字的历史（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 10, "section": "1.2 书法自觉和书法意义", "type": "judge", "question": "甲骨文是中国最早的文字（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 11, "section": "2.1 仓颉说和伏羲说", "type": "single", "question": "奚仲发明了（）", "options": [{"label": "A", "text": "书"}, {"label": "B", "text": "稼"}, {"label": "C", "text": "邢"}, {"label": "D", "text": "车"}], "answer": "D"}, {"id": 12, "section": "2.1 仓颉说和伏羲说", "type": "single", "question": "关于汉字起源的说法不正确的是（）。", "options": [{"label": "A", "text": "源于图画说"}, {"label": "B", "text": "结绳记事说"}, {"label": "C", "text": "瓷器符号说"}, {"label": "D", "text": "八卦说"}], "answer": "C"}, {"id": 13, "section": "2.1 仓颉说和伏羲说", "type": "single", "question": "（）是埃及最古老的文字。", "options": [{"label": "A", "text": "圣书字"}, {"label": "B", "text": "楔形字"}, {"label": "C", "text": "表形字"}, {"label": "D", "text": "汉字"}], "answer": "A"}, {"id": 14, "section": "2.1 仓颉说和伏羲说", "type": "judge", "question": "位列十三经之首的是《诗经》。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 15, "section": "2.1 仓颉说和伏羲说", "type": "judge", "question": "后稷被认为是西周人的祖先。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 16, "section": "2.2 黄河上游文化说", "type": "single", "question": "（）是南宋著名学者郑桥的作品。", "options": [{"label": "A", "text": "《满江红》"}, {"label": "B", "text": "《题临安邸》"}, {"label": "C", "text": "《过零丁洋》"}, {"label": "D", "text": "《通志》"}], "answer": "D"}, {"id": 17, "section": "2.2 黄河上游文化说", "type": "single", "question": "八卦由八种卦相来象征着天地八种不同性质的事物，而其中乾代表了（）。", "options": [{"label": "A", "text": "水"}, {"label": "B", "text": "地"}, {"label": "C", "text": "天"}, {"label": "D", "text": "火"}], "answer": "C"}, {"id": 18, "section": "2.2 黄河上游文化说", "type": "single", "question": "（）主张：“一生二，二生三，三生万物”。", "options": [{"label": "A", "text": "道家"}, {"label": "B", "text": "儒家"}, {"label": "C", "text": "法家"}, {"label": "D", "text": "墨家"}], "answer": "A"}, {"id": 19, "section": "2.2 黄河上游文化说", "type": "judge", "question": "一个民族、一个部落甚至是一个人都可以创造文字。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 20, "section": "2.2 黄河上游文化说", "type": "judge", "question": "文字是用于记录语言的一种工具。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 21, "section": "2.3 黄河中下游文化说", "type": "single", "question": "（）是山东地区的代表文化。", "options": [{"label": "A", "text": "半坡文化"}, {"label": "B", "text": "仰韶文化"}, {"label": "C", "text": "河姆渡文化"}, {"label": "D", "text": "龙山文化"}], "answer": "D"}, {"id": 22, "section": "2.3 黄河中下游文化说", "type": "single", "question": "（）时期出现了印陶文。", "options": [{"label": "A", "text": "西周"}, {"label": "B", "text": "战国"}, {"label": "C", "text": "春秋"}, {"label": "D", "text": "商朝"}], "answer": "B"}, {"id": 23, "section": "2.3 黄河中下游文化说", "type": "single", "question": "丁公陶文是在（）被发现的。", "options": [{"label": "A", "text": "山东地区"}, {"label": "B", "text": "河北地区"}, {"label": "C", "text": "东北地区"}, {"label": "D", "text": "河南地区"}], "answer": "A"}, {"id": 24, "section": "2.3 黄河中下游文化说", "type": "judge", "question": "汉字起源于史前时期陶器刻划的符号。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 25, "section": "2.3 黄河中下游文化说", "type": "judge", "question": "早期文字的形成是写出来的。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 26, "section": "3.1 千年甲骨的发现之谜", "type": "single", "question": "甲骨文的主要使用时期是（）。", "options": [{"label": "A", "text": "春秋"}, {"label": "B", "text": "夏朝"}, {"label": "C", "text": "西周"}, {"label": "D", "text": "商朝"}], "answer": "D"}, {"id": 27, "section": "3.1 千年甲骨的发现之谜", "type": "single", "question": "甲骨文的发现者不包括（）。", "options": [{"label": "A", "text": "王懿荣"}, {"label": "B", "text": "王襄"}, {"label": "C", "text": "罗振玉"}, {"label": "D", "text": "孟广慧"}], "answer": "C"}, {"id": 28, "section": "3.1 千年甲骨的发现之谜", "type": "single", "question": "（）不属于甲骨四堂。", "options": [{"label": "A", "text": "刘鹗"}, {"label": "B", "text": "王国维"}, {"label": "C", "text": "郭沫若"}, {"label": "D", "text": "董作宾"}], "answer": "A"}, {"id": 29, "section": "3.1 千年甲骨的发现之谜", "type": "judge", "question": "通常说的甲骨文就是指殷墟甲骨文。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 30, "section": "3.1 千年甲骨的发现之谜", "type": "judge", "question": "国子监是古代的一个管理机构。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 31, "section": "3.2 甲骨文字的特点（上）", "type": "single", "question": "文字造字的方法主要有六种，（）是排在第一位的。", "options": [{"label": "A", "text": "会意"}, {"label": "B", "text": "假借"}, {"label": "C", "text": "形声"}, {"label": "D", "text": "象形"}], "answer": "D"}, {"id": 32, "section": "3.2 甲骨文字的特点（上）", "type": "single", "question": "（）是我们国家目前见到的最早的系统文字", "options": [{"label": "A", "text": "金文"}, {"label": "B", "text": "甲骨文"}, {"label": "C", "text": "陶文"}, {"label": "D", "text": "隶书"}], "answer": "B"}, {"id": 33, "section": "3.2 甲骨文字的特点（上）", "type": "single", "question": "（）是甲骨文的发现地。", "options": [{"label": "A", "text": "河南安阳"}, {"label": "B", "text": "陕西西安"}, {"label": "C", "text": "山东济南"}, {"label": "D", "text": "河南洛阳"}], "answer": "A"}, {"id": 34, "section": "3.2 甲骨文字的特点（上）", "type": "judge", "question": "甲骨文是一种象形文字。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 35, "section": "3.2 甲骨文字的特点（上）", "type": "judge", "question": "卜辞是甲骨文形成的文句。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 36, "section": "3.3 甲骨文字的特点（下）", "type": "single", "question": "（）是“王”字最早的意思。", "options": [{"label": "A", "text": "天子"}, {"label": "B", "text": "王子"}, {"label": "C", "text": "领导"}, {"label": "D", "text": "武器"}], "answer": "D"}, {"id": 37, "section": "3.3 甲骨文字的特点（下）", "type": "single", "question": "甲骨文字的美不包括（）。", "options": [{"label": "A", "text": "圆润秀美"}, {"label": "B", "text": "象形性"}, {"label": "C", "text": "左右式对换"}, {"label": "D", "text": "对称字"}], "answer": "A"}, {"id": 38, "section": "3.3 甲骨文字的特点（下）", "type": "multi", "question": "以下哪个属于书法的基本要素？（）", "options": [{"label": "A", "text": "字法"}, {"label": "B", "text": "句法"}, {"label": "C", "text": "笔法"}, {"label": "D", "text": "章法"}], "answer": ["A", "C", "D"]}, {"id": 39, "section": "3.3 甲骨文字的特点（下）", "type": "judge", "question": "甲骨文在不同的分期写法是一样的。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 40, "section": "3.3 甲骨文字的特点（下）", "type": "judge", "question": "甲骨文属于自觉的书法艺术体系。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 41, "section": "4.1 殷商金文", "type": "single", "question": "金文刻铸在（）的表面。", "options": [{"label": "A", "text": "龟甲兽骨"}, {"label": "B", "text": "刻石"}, {"label": "C", "text": "简牍帛书"}, {"label": "D", "text": "青铜器"}], "answer": "D"}, {"id": 42, "section": "4.1 殷商金文", "type": "single", "question": "（）是商周时期占主导地位的文字。", "options": [{"label": "A", "text": "简牍文字"}, {"label": "B", "text": "甲骨文"}, {"label": "C", "text": "金文"}, {"label": "D", "text": "陶文"}], "answer": "A"}, {"id": 43, "section": "4.1 殷商金文", "type": "multi", "question": "以下（）不是欧阳修的作品。", "options": [{"label": "A", "text": "《集古录》"}, {"label": "B", "text": "《金石录》"}, {"label": "C", "text": "《历代钟鼎彝器款识法帖》"}, {"label": "D", "text": "《捃古录金文》"}], "answer": ["B", "C", "D"]}, {"id": 44, "section": "4.1 殷商金文", "type": "judge", "question": "断代法是研究金文的基本方法之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 45, "section": "4.1 殷商金文", "type": "judge", "question": "甲骨文又名钟鼎文或中鼎款识。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 46, "section": "4.2 两周金文", "type": "single", "question": "“子子孙孙永宝用”是在（）出现的一种嘏辞。", "options": [{"label": "A", "text": "西周早期"}, {"label": "B", "text": "商代晚期"}, {"label": "C", "text": "西周晚期"}, {"label": "D", "text": "西周中期"}], "answer": "D"}, {"id": 47, "section": "4.2 两周金文", "type": "single", "question": "（）是第一次出现了“中国”这两个字的器物。", "options": [{"label": "A", "text": "天亡"}, {"label": "B", "text": "利簋"}, {"label": "C", "text": "何尊"}, {"label": "D", "text": "保卣"}], "answer": "C"}, {"id": 48, "section": "4.2 两周金文", "type": "single", "question": "（）的主要存在时期是西周。", "options": [{"label": "A", "text": "金文"}, {"label": "B", "text": "陶文"}, {"label": "C", "text": "甲骨文"}, {"label": "D", "text": "隶书"}], "answer": "A"}, {"id": 49, "section": "4.2 两周金文", "type": "judge", "question": "象形意味弱是商代金文的书法特点。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 50, "section": "4.2 两周金文", "type": "judge", "question": "长铭文字最早出现于商代晚期。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 51, "section": "4.3 诸侯金文", "type": "single", "question": "（）的一个主要特点是在兵器上刻铸文字。", "options": [{"label": "A", "text": "西晋时期"}, {"label": "B", "text": "春秋时期"}, {"label": "C", "text": "西周时期"}, {"label": "D", "text": "战国时期"}], "answer": "D"}, {"id": 52, "section": "4.3 诸侯金文", "type": "single", "question": "周代的中兴之主是（）。", "options": [{"label": "A", "text": "周厉王"}, {"label": "B", "text": "周宣王"}, {"label": "C", "text": "周夷王"}, {"label": "D", "text": "周幽王"}], "answer": "B"}, {"id": 53, "section": "4.3 诸侯金文", "type": "single", "question": "（）是周宣王时期出现的著名的青铜器。", "options": [{"label": "A", "text": "毛公鼎"}, {"label": "B", "text": "司母戊大方鼎"}, {"label": "C", "text": "四羊方尊"}, {"label": "D", "text": "龙虎尊"}], "answer": "A"}, {"id": 54, "section": "4.3 诸侯金文", "type": "judge", "question": "长铭较多是春秋晚期金文内容的特征。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 55, "section": "4.3 诸侯金文", "type": "judge", "question": "商周时期，在以楚国为主的南方地区中，文字变化的特点是以齐长为美。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 56, "section": "5.1 小篆的起源", "type": "single", "question": "不属于小篆的书法特征是（）。", "options": [{"label": "A", "text": "字形扁平"}, {"label": "B", "text": "圆润秀美"}, {"label": "C", "text": "笔画整齐"}, {"label": "D", "text": "线条匀称"}], "answer": "A"}, {"id": 57, "section": "5.1 小篆的起源", "type": "multi", "question": "以下属于常说的书体的名字是（）。", "options": [{"label": "A", "text": "真"}, {"label": "B", "text": "草"}, {"label": "C", "text": "隶"}, {"label": "D", "text": "文"}], "answer": ["A", "B", "C"]}, {"id": 58, "section": "5.1 小篆的起源", "type": "multi", "question": "下列不属于“秦书八体”的是（）。", "options": [{"label": "A", "text": "甲骨文"}, {"label": "B", "text": "小篆"}, {"label": "C", "text": "草书"}, {"label": "D", "text": "楷书"}], "answer": ["A", "C", "D"]}, {"id": 59, "section": "5.1 小篆的起源", "type": "judge", "question": "所用形体的多变性是秦代小篆最大的文字特点。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 60, "section": "5.1 小篆的起源", "type": "judge", "question": "秦时期古隶多用于非正式场合。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 61, "section": "5.2 方圆笔法", "type": "single", "question": "不属于汉篆文字的结构特点是（）。", "options": [{"label": "A", "text": "方圆不悖"}, {"label": "B", "text": "屈伸有致"}, {"label": "C", "text": "增删就形"}, {"label": "D", "text": "字形修长"}], "answer": "D"}, {"id": 62, "section": "5.2 方圆笔法", "type": "single", "question": "（）是汉代新出现的一种书体。", "options": [{"label": "A", "text": "草书"}, {"label": "B", "text": "隶书"}, {"label": "C", "text": "楷书"}, {"label": "D", "text": "篆书"}], "answer": "B"}, {"id": 63, "section": "5.2 方圆笔法", "type": "single", "question": "（）的主要的书写方式是以圆笔为主。", "options": [{"label": "A", "text": "小篆"}, {"label": "B", "text": "金文"}, {"label": "C", "text": "大篆"}, {"label": "D", "text": "隶书"}], "answer": "A"}, {"id": 64, "section": "5.2 方圆笔法", "type": "judge", "question": "小篆在汉代还是一种正式的书体。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 65, "section": "5.2 方圆笔法", "type": "judge", "question": "篆书既是一种书体也是一种字体。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 66, "section": "6.1 隶书起源", "type": "single", "question": "隶书的书写载体是（）。", "options": [{"label": "A", "text": "铁器"}, {"label": "B", "text": "龟甲兽骨"}, {"label": "C", "text": "青铜器"}, {"label": "D", "text": "简牍帛书和刻石"}], "answer": "D"}, {"id": 67, "section": "6.1 隶书起源", "type": "multi", "question": "下列不属于今文字范畴的字体是（）。", "options": [{"label": "A", "text": "甲骨文"}, {"label": "B", "text": "隶书"}, {"label": "C", "text": "金文"}, {"label": "D", "text": "小篆"}], "answer": ["A", "C", "D"]}, {"id": 68, "section": "6.1 隶书起源", "type": "multi", "question": "下列属于汉碑隶书刻石的内容是（）。", "options": [{"label": "A", "text": "契约"}, {"label": "B", "text": "纪功"}, {"label": "C", "text": "祭祀"}, {"label": "D", "text": "经典"}], "answer": ["A", "B", "D"]}, {"id": 69, "section": "6.1 隶书起源", "type": "judge", "question": "隶书在书法史上是一个质的转变和过渡，它上承篆书下启草书。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 70, "section": "6.1 隶书起源", "type": "judge", "question": "隶书使书法告别了延续三千多年的古文字，开启了今文字。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 71, "section": "6.2 帛书汉简", "type": "single", "question": "（）是隶书文字最明显的特征。", "options": [{"label": "A", "text": "笔直"}, {"label": "B", "text": "平整"}, {"label": "C", "text": "松散"}, {"label": "D", "text": "蚕头燕尾"}], "answer": "D"}, {"id": 72, "section": "6.2 帛书汉简", "type": "single", "question": "隶书主要的使用时期是（）。", "options": [{"label": "A", "text": "商"}, {"label": "B", "text": "西周"}, {"label": "C", "text": "汉代"}, {"label": "D", "text": "秦"}], "answer": "C"}, {"id": 73, "section": "6.2 帛书汉简", "type": "multi", "question": "以下哪个属于隶书刻石？（）", "options": [{"label": "A", "text": "五凤二年刻石"}, {"label": "B", "text": "广陵中殿刻石"}, {"label": "C", "text": "鹿孝禹刻石"}, {"label": "D", "text": "杨量买山刻石"}], "answer": ["A", "B", "D"]}, {"id": 74, "section": "6.2 帛书汉简", "type": "judge", "question": "在西汉初年，隶书被当做学童应试的内容之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 75, "section": "6.2 帛书汉简", "type": "judge", "question": "汉代书写的主要形式是篆书。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 76, "section": "6.3 木犊石碑", "type": "single", "question": "下列哪个碑出土于安阳。（）", "options": [{"label": "A", "text": "《乙瑛碑》"}, {"label": "B", "text": "《草金碑》"}, {"label": "C", "text": "《史晨碑》"}, {"label": "D", "text": "《张景碑》"}], "answer": "D"}, {"id": 77, "section": "6.3 木犊石碑", "type": "single", "question": "“自汉代以来，碑碣云起”这句话出自刘勰的哪部作品？（）", "options": [{"label": "A", "text": "《文心雕龙》"}, {"label": "B", "text": "《灭惑论》"}, {"label": "C", "text": "《梁建安王造剡山石城寺石像碑》"}, {"label": "D", "text": "《神思》"}], "answer": "A"}, {"id": 78, "section": "6.3 木犊石碑", "type": "multi", "question": "以下属于东汉隶书的风格是（）。", "options": [{"label": "A", "text": "力求统一"}, {"label": "B", "text": "平整端方"}, {"label": "C", "text": "怪诞草率"}, {"label": "D", "text": "清俊秀雅"}], "answer": ["B", "C", "D"]}, {"id": 79, "section": "6.3 木犊石碑", "type": "judge", "question": "到西汉时期，隶书发展已经渐趋成熟了。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 80, "section": "6.3 木犊石碑", "type": "judge", "question": "东汉前期隶书的代表作是《三老讳字忌日记》。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 81, "section": "7.1 书法自觉", "type": "single", "question": "下列哪个是对书法艺术的时代特征错误的概括？（）", "options": [{"label": "A", "text": "宋人尚意"}, {"label": "B", "text": "晋人尚韵"}, {"label": "C", "text": "唐人尚法"}, {"label": "D", "text": "清人尚姿"}], "answer": "D"}, {"id": 82, "section": "7.1 书法自觉", "type": "single", "question": "明代至清中叶是自觉书法艺术的（ ）时期。", "options": [{"label": "A", "text": "守成"}, {"label": "B", "text": "发皇"}, {"label": "C", "text": "集大成"}, {"label": "D", "text": "求变"}], "answer": "A"}, {"id": 83, "section": "7.1 书法自觉", "type": "multi", "question": "属于书法基本理论的是（）。", "options": [{"label": "A", "text": "本质论"}, {"label": "B", "text": "现象论"}, {"label": "C", "text": "技法论"}, {"label": "D", "text": "创作论"}], "answer": ["A", "C", "D"]}, {"id": 84, "section": "7.1 书法自觉", "type": "judge", "question": "唐代著名书法家孙过庭的代表作是《书谱》。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 85, "section": "7.1 书法自觉", "type": "judge", "question": "张大千画的作品之一是《竹林七贤》。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 86, "section": "7.2 楷书起源", "type": "single", "question": "在书法史上，书法家（）被誉为“小圣”。", "options": [{"label": "A", "text": "钟繇"}, {"label": "B", "text": "王羲之"}, {"label": "C", "text": "钟会"}, {"label": "D", "text": "王献之"}], "answer": "D"}, {"id": 87, "section": "7.2 楷书起源", "type": "single", "question": "（）是汉末的刘德升发明的。", "options": [{"label": "A", "text": "行书"}, {"label": "B", "text": "楷书"}, {"label": "C", "text": "草书"}, {"label": "D", "text": "隶书"}], "answer": "A"}, {"id": 88, "section": "7.2 楷书起源", "type": "multi", "question": "以下属于王羲之楷书的传世刻本是（）。", "options": [{"label": "A", "text": "《宣示表》"}, {"label": "B", "text": "《乐毅论》"}, {"label": "C", "text": "《黄庭经》"}, {"label": "D", "text": "《东方朔画赞》"}], "answer": ["B", "C", "D"]}, {"id": 89, "section": "7.2 楷书起源", "type": "judge", "question": "大楷是保留至今最早的楷书。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 90, "section": "7.2 楷书起源", "type": "judge", "question": "楷书是由隶书转变而来的。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 91, "section": "7.3 行书起源（上）", "type": "single", "question": "王珉的《行书状》形容了（）之美。", "options": [{"label": "A", "text": "草书"}, {"label": "B", "text": "楷书"}, {"label": "C", "text": "隶书"}, {"label": "D", "text": "行书"}], "answer": "D"}, {"id": 92, "section": "7.3 行书起源（上）", "type": "multi", "question": "以下属于唐代的行书家的是（）。", "options": [{"label": "A", "text": "欧阳询"}, {"label": "B", "text": "张旭"}, {"label": "C", "text": "虞世南"}, {"label": "D", "text": "褚遂良"}], "answer": ["A", "C", "D"]}, {"id": 93, "section": "7.3 行书起源（上）", "type": "multi", "question": "以下属于王羲之的书法理论贡献是（）。", "options": [{"label": "A", "text": "《论书》"}, {"label": "B", "text": "《用笔赋》"}, {"label": "C", "text": "《洛神赋》"}, {"label": "D", "text": "《书论》"}], "answer": ["A", "B", "D"]}, {"id": 94, "section": "7.3 行书起源（上）", "type": "judge", "question": "在中国的书法史上数量最多的是草书。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 95, "section": "7.3 行书起源（上）", "type": "judge", "question": "魏晋名士的特点是重声誉、重细节，同时也讲究容止。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 96, "section": "7.4 行书起源（下）", "type": "single", "question": "（）是王献之的楷书代表作。", "options": [{"label": "A", "text": "《兰草贴》"}, {"label": "B", "text": "《黄庭经》"}, {"label": "C", "text": "《乐毅论》"}, {"label": "D", "text": "《洛神赋》"}], "answer": "D"}, {"id": 97, "section": "7.4 行书起源（下）", "type": "single", "question": "（）被称为“天下第一行书”。", "options": [{"label": "A", "text": "《兰亭序》"}, {"label": "B", "text": "《祭侄文稿》"}, {"label": "C", "text": "《中秋帖》"}, {"label": "D", "text": "《寒食帖》"}], "answer": "A"}, {"id": 98, "section": "7.4 行书起源（下）", "type": "multi", "question": "以下属于《兰亭序》的摹本是（）。", "options": [{"label": "A", "text": "虞世南临本"}, {"label": "B", "text": "欧阳询临本"}, {"label": "C", "text": "褚遂良临本"}, {"label": "D", "text": "冯承素临本"}], "answer": ["A", "C", "D"]}, {"id": 99, "section": "7.4 行书起源（下）", "type": "judge", "question": "王献之是一个楷书书法家。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 100, "section": "7.4 行书起源（下）", "type": "judge", "question": "王献之的贡献是在书法上创造了神俊言美的大令体。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 101, "section": "8.1 三草之分", "type": "single", "question": "急就章的初始含义是（）。", "options": [{"label": "A", "text": "在很短时间完成的东西"}, {"label": "B", "text": "古代的一种识字课本"}, {"label": "C", "text": "铺救"}, {"label": "D", "text": "负笈"}], "answer": "B"}, {"id": 102, "section": "8.1 三草之分", "type": "single", "question": "（）是《草书势》的作者。", "options": [{"label": "A", "text": "崔瑗"}, {"label": "B", "text": "卫恒"}, {"label": "C", "text": "晓衍"}, {"label": "D", "text": "杨泉"}], "answer": "A"}, {"id": 103, "section": "8.1 三草之分", "type": "multi", "question": "关于“章草”的说法不正确的是（）。", "options": [{"label": "A", "text": "“章”表示有章法"}, {"label": "B", "text": "“章”得名于东汉章帝"}, {"label": "C", "text": "“章草”用于奏章"}, {"label": "D", "text": "“章”来源于《急就章》的“章”"}], "answer": ["A", "B", "C"]}, {"id": 104, "section": "8.1 三草之分", "type": "judge", "question": "《法书考》是书法理论家盛熙明的作品之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 105, "section": "8.1 三草之分", "type": "judge", "question": "狂草是草书的最早形态。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 106, "section": "8.2 二王行草（上）", "type": "single", "question": "（）是保存时代最早的有关实际章草的墨迹。", "options": [{"label": "A", "text": "《出师表》"}, {"label": "B", "text": "《月仪帖》"}, {"label": "C", "text": "《绝交书》"}, {"label": "D", "text": "《平复帖》"}], "answer": "D"}, {"id": 107, "section": "8.2 二王行草（上）", "type": "single", "question": "（）被后人称为“草圣”。", "options": [{"label": "A", "text": "怀素"}, {"label": "B", "text": "索靖"}, {"label": "C", "text": "张芝"}, {"label": "D", "text": "王羲之"}], "answer": "C"}, {"id": 108, "section": "8.2 二王行草（上）", "type": "single", "question": "（）是杨泉的代表作。", "options": [{"label": "A", "text": "《草书赋》"}, {"label": "B", "text": "《四体书势》"}, {"label": "C", "text": "《草书状》"}, {"label": "D", "text": "《草书势》"}], "answer": "A"}, {"id": 109, "section": "8.2 二王行草（上）", "type": "judge", "question": "今草的体势是在西晋初年基本上完成的。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 110, "section": "8.2 二王行草（上）", "type": "judge", "question": "《草书势》不仅是一篇理论著作，也是草书体中难得的佳作。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 111, "section": "8.3 二王行草（下）", "type": "single", "question": "（）是《太子舍人帖》的作者。", "options": [{"label": "A", "text": "王僧虔"}, {"label": "B", "text": "王慈"}, {"label": "C", "text": "王志"}, {"label": "D", "text": "王献之"}], "answer": "A"}, {"id": 112, "section": "8.3 二王行草（下）", "type": "multi", "question": "三希堂法帖包括（）。", "options": [{"label": "A", "text": "《大观帖》"}, {"label": "B", "text": "《伯远帖》"}, {"label": "C", "text": "《中秋帖》"}, {"label": "D", "text": "《快雪时晴帖》"}], "answer": ["B", "C", "D"]}, {"id": 113, "section": "8.3 二王行草（下）", "type": "multi", "question": "属于王羲之草书帖的是（）。", "options": [{"label": "A", "text": "《上虞帖》"}, {"label": "B", "text": "《寒切帖》"}, {"label": "C", "text": "《十七帖》"}, {"label": "D", "text": "《绛帖》"}], "answer": ["A", "B", "C"]}, {"id": 114, "section": "8.3 二王行草（下）", "type": "judge", "question": "飞白最早是由汉代的蔡邕提出的。（ ）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 115, "section": "8.3 二王行草（下）", "type": "judge", "question": "米芾是南北朝著名的大书法家。（ ）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 116, "section": "9.1 六朝书艺", "type": "single", "question": "“南朝四百八十寺，多少楼台烟雨中”，描述的是（）兴盛的一个状况。", "options": [{"label": "A", "text": "伊斯兰教"}, {"label": "B", "text": "道教"}, {"label": "C", "text": "佛教"}, {"label": "D", "text": "基督教"}], "answer": "C"}, {"id": 117, "section": "9.1 六朝书艺", "type": "single", "question": "（）是《古今书评》的作者。", "options": [{"label": "A", "text": "袁昂"}, {"label": "B", "text": "王愔"}, {"label": "C", "text": "王僧虞"}, {"label": "D", "text": "虞和"}], "answer": "A"}, {"id": 118, "section": "9.1 六朝书艺", "type": "multi", "question": "以下属于方笔魏碑的代表作是（）。", "options": [{"label": "A", "text": "高贞碑"}, {"label": "B", "text": "《张猛龙碑》"}, {"label": "C", "text": "《始平公造像》"}, {"label": "D", "text": "《张玄墓志》"}], "answer": ["A", "B", "C"]}, {"id": 119, "section": "9.1 六朝书艺", "type": "judge", "question": "永字八法就是总结了永字八种笔画的写法。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 120, "section": "9.1 六朝书艺", "type": "judge", "question": "北方的行书统称为北碑。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 121, "section": "10.1 隋杨楷书", "type": "single", "question": "隋朝碑志的代表作不包括（）", "options": [{"label": "A", "text": "《苏孝慈碑》"}, {"label": "B", "text": "《龙藏寺碑》"}, {"label": "C", "text": "《董美人碑》"}, {"label": "D", "text": "《五人墓碑记》"}], "answer": "D"}, {"id": 122, "section": "10.1 隋杨楷书", "type": "single", "question": "在（）时期，书法艺术史达到第二个高峰。", "options": [{"label": "A", "text": "春秋战国时代"}, {"label": "B", "text": "唐朝"}, {"label": "C", "text": "魏晋时代"}, {"label": "D", "text": "南北朝时代"}], "answer": "B"}, {"id": 123, "section": "10.1 隋杨楷书", "type": "single", "question": "楷书四大家中不是唐朝人的是（）。", "options": [{"label": "A", "text": "赵孟頫"}, {"label": "B", "text": "欧阳询"}, {"label": "C", "text": "柳公权"}, {"label": "D", "text": "颜真卿"}], "answer": "A"}, {"id": 124, "section": "10.1 隋杨楷书", "type": "judge", "question": "碑志楷书在隋代呈现出一种过渡的样态。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 125, "section": "10.1 隋杨楷书", "type": "judge", "question": "楷书又分为小楷和大楷。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 126, "section": "10.2 欧颜柳赵（上）", "type": "single", "question": "（）是褚遂良的代表作（）。", "options": [{"label": "A", "text": "《唐人书评》"}, {"label": "B", "text": "《九成宫碑》"}, {"label": "C", "text": "《梦奠帖》"}, {"label": "D", "text": "阴符经"}], "answer": "D"}, {"id": 127, "section": "10.2 欧颜柳赵（上）", "type": "single", "question": "下面不是对欧阳询书法特点的概括的是（）。", "options": [{"label": "A", "text": "险"}, {"label": "B", "text": "严"}, {"label": "C", "text": "偏"}, {"label": "D", "text": "绝"}], "answer": "C"}, {"id": 128, "section": "10.2 欧颜柳赵（上）", "type": "single", "question": "欧阳询的书法代表作不包括（）。", "options": [{"label": "A", "text": "《道因法师碑》"}, {"label": "B", "text": "《皇甫诞碑》"}, {"label": "C", "text": "《虞恭公碑》"}, {"label": "D", "text": "《划度寺碑》"}], "answer": "A"}, {"id": 129, "section": "10.2 欧颜柳赵（上）", "type": "judge", "question": "《孔子庙堂碑》是虞世南的行书代表作。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 130, "section": "10.2 欧颜柳赵（上）", "type": "judge", "question": "褚遂良的书写笔法变化多端。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 131, "section": "10.3 欧颜柳赵（中）", "type": "single", "question": "薛稷的代表作是（）。", "options": [{"label": "A", "text": "《岳麓寺碑》"}, {"label": "B", "text": "《叶有道碑》"}, {"label": "C", "text": "《李思训碑》"}, {"label": "D", "text": "《信行禅师碑》"}], "answer": "D"}, {"id": 132, "section": "10.3 欧颜柳赵（中）", "type": "single", "question": "有“晚擅出蓝”之誉的是（）的书法。", "options": [{"label": "A", "text": "李北海"}, {"label": "B", "text": "虞世南"}, {"label": "C", "text": "陆柬之"}, {"label": "D", "text": "张旭"}], "answer": "C"}, {"id": 133, "section": "10.3 欧颜柳赵（中）", "type": "single", "question": "中国书法史上的巅峰之作是（）。", "options": [{"label": "A", "text": "《祭侄文稿》"}, {"label": "B", "text": "《多宝塔碑》"}, {"label": "C", "text": "《大堂中兴颂》"}, {"label": "D", "text": "《颜家庙碑》"}], "answer": "A"}, {"id": 134, "section": "10.3 欧颜柳赵（中）", "type": "judge", "question": "薛稷的书写笔画对后世的瘦金体有很大影响。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 135, "section": "10.3 欧颜柳赵（中）", "type": "judge", "question": "陆机被称为唐代书法艺术史上贡献最大的人。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 136, "section": "10.4 欧颜柳赵（下）", "type": "single", "question": "柳公权的代表作不包括（）。", "options": [{"label": "A", "text": "《神策军碑》"}, {"label": "B", "text": "《金刚经》"}, {"label": "C", "text": "《玄秘塔碑》"}, {"label": "D", "text": "《圣母帖》"}], "answer": "D"}, {"id": 137, "section": "10.4 欧颜柳赵（下）", "type": "single", "question": "（）不是对柳体特点的概括。", "options": [{"label": "A", "text": "挺拔"}, {"label": "B", "text": "豪迈"}, {"label": "C", "text": "俊俏"}, {"label": "D", "text": "瘦硬"}], "answer": "B"}, {"id": 138, "section": "10.4 欧颜柳赵（下）", "type": "single", "question": "后世对（）的书法有“颜筋柳骨”的赞誉。", "options": [{"label": "A", "text": "柳公权"}, {"label": "B", "text": "虞世南"}, {"label": "C", "text": "褚遂良"}, {"label": "D", "text": "欧阳询"}], "answer": "A"}, {"id": 139, "section": "10.4 欧颜柳赵（下）", "type": "judge", "question": "可以用外进内松来形容柳体词的结构。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 140, "section": "10.4 欧颜柳赵（下）", "type": "judge", "question": "释怀素是唐代著名的草书家之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 141, "section": "10.5 唐人篆隶", "type": "single", "question": "被称为“小李杜”的“李”是指（）。", "options": [{"label": "A", "text": "李白"}, {"label": "B", "text": "李清照"}, {"label": "C", "text": "李贺"}, {"label": "D", "text": "李商隐"}], "answer": "D"}, {"id": 142, "section": "10.5 唐人篆隶", "type": "single", "question": "“古不乖时，今不同弊”的书法观是（）提出的，这为书法美学理论奠定了基础。", "options": [{"label": "A", "text": "张怀瓘"}, {"label": "B", "text": "李阳冰"}, {"label": "C", "text": "孙过庭"}, {"label": "D", "text": "张彦远"}], "answer": "C"}, {"id": 143, "section": "10.5 唐人篆隶", "type": "single", "question": "张怀瓘的著作不包括（）。", "options": [{"label": "A", "text": "《历代名画记》"}, {"label": "B", "text": "《书估》"}, {"label": "C", "text": "《书仪》"}, {"label": "D", "text": "《书断》"}], "answer": "A"}, {"id": 144, "section": "10.5 唐人篆隶", "type": "judge", "question": "李阳冰是位唐代著名的篆书大家。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 145, "section": "10.5 唐人篆隶", "type": "judge", "question": "《书谱》不是用楷书写成的。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 146, "section": "11.1 承前启后", "type": "single", "question": "（）这一书体的的特点是介于行楷之间。", "options": [{"label": "A", "text": "《夏热帖》"}, {"label": "B", "text": "《三坟记》"}, {"label": "C", "text": "《城隍庙碑记》"}, {"label": "D", "text": "《韭花帖》"}], "answer": "D"}, {"id": 147, "section": "11.1 承前启后", "type": "single", "question": "（）的经典之一是《神仙起居法》。", "options": [{"label": "A", "text": "佛家"}, {"label": "B", "text": "道家"}, {"label": "C", "text": "儒家"}, {"label": "D", "text": "法家"}], "answer": "B"}, {"id": 148, "section": "11.1 承前启后", "type": "single", "question": "“问君能有几多愁，恰似一江春水向东流”，这句话出自（）。", "options": [{"label": "A", "text": "《虞美人》"}, {"label": "B", "text": "《法书要录》"}, {"label": "C", "text": "《书谱》"}, {"label": "D", "text": "《文字论》"}], "answer": "A"}, {"id": 149, "section": "11.1 承前启后", "type": "judge", "question": "徐铉是位五代时期著名的文学家和草书家。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 150, "section": "11.1 承前启后", "type": "judge", "question": "被称为杨少师和杨疯子的人是杨凝世。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 151, "section": "12.1 北宋文风", "type": "single", "question": "李建中的书法墨迹不包括（）。", "options": [{"label": "A", "text": "《土母帖》"}, {"label": "B", "text": "《贵宅帖》"}, {"label": "C", "text": "《同年帖》"}, {"label": "D", "text": "《大观帖》"}], "answer": "D"}, {"id": 152, "section": "12.1 北宋文风", "type": "single", "question": "宋代书法家（）的代表作是《书史》。", "options": [{"label": "A", "text": "苏轼"}, {"label": "B", "text": "米芾"}, {"label": "C", "text": "黄庭坚"}, {"label": "D", "text": "蔡襄"}], "answer": "B"}, {"id": 153, "section": "12.1 北宋文风", "type": "single", "question": "（）体现了宋代书法趋势。", "options": [{"label": "A", "text": "趋时贵书"}, {"label": "B", "text": "帖学减弱"}, {"label": "C", "text": "名家辈出"}, {"label": "D", "text": "达到书法的高峰"}], "answer": "A"}, {"id": 154, "section": "12.1 北宋文风", "type": "judge", "question": "《绛帖》属于宋代的碑帖。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 155, "section": "12.1 北宋文风", "type": "judge", "question": "“帖学”的出现没有带来积极意义。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 156, "section": "12.2 苏黄米蔡（上）", "type": "single", "question": "写楷书的宋代四大家主要是（）。", "options": [{"label": "A", "text": "苏轼"}, {"label": "B", "text": "黄庭坚"}, {"label": "C", "text": "米芾"}, {"label": "D", "text": "蔡襄"}], "answer": "D"}, {"id": 157, "section": "12.2 苏黄米蔡（上）", "type": "single", "question": "苏轼是宋代（）书风的提倡者之一。", "options": [{"label": "A", "text": "尚姿"}, {"label": "B", "text": "尚意"}, {"label": "C", "text": "尚韵"}, {"label": "D", "text": "尚法"}], "answer": "B"}, {"id": 158, "section": "12.2 苏黄米蔡（上）", "type": "single", "question": "（）不属于我们通常说的“三苏”。", "options": [{"label": "A", "text": "苏过"}, {"label": "B", "text": "苏轼"}, {"label": "C", "text": "苏洵"}, {"label": "D", "text": "苏辙"}], "answer": "A"}, {"id": 159, "section": "12.2 苏黄米蔡（上）", "type": "judge", "question": "苏轼不在“唐宋八大家”之列。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 160, "section": "12.2 苏黄米蔡（上）", "type": "judge", "question": "苏轼是以婉约派为主要书写风格的词人。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 161, "section": "12.3 苏黄米蔡（中）", "type": "single", "question": "（）不属于“苏门四学士”（）。", "options": [{"label": "A", "text": "黄庭坚"}, {"label": "B", "text": "秦观"}, {"label": "C", "text": "张磊"}, {"label": "D", "text": "蔡襄"}], "answer": "D"}, {"id": 162, "section": "12.3 苏黄米蔡（中）", "type": "single", "question": "（）的代表作是《书史》。", "options": [{"label": "A", "text": "苏辙"}, {"label": "B", "text": "米芾"}, {"label": "C", "text": "黄庭坚"}, {"label": "D", "text": "周越"}], "answer": "B"}, {"id": 163, "section": "12.3 苏黄米蔡（中）", "type": "single", "question": "（）是黄庭坚草书的代表作。", "options": [{"label": "A", "text": "《花气熏人帖》"}, {"label": "B", "text": "《松风阁诗》"}, {"label": "C", "text": "《虹县诗》"}, {"label": "D", "text": "黄州寒食试卷跋"}], "answer": "A"}, {"id": 164, "section": "12.3 苏黄米蔡（中）", "type": "judge", "question": "《跋怀素书后》是苏洵的代表作之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 165, "section": "12.3 苏黄米蔡（中）", "type": "judge", "question": "黄庭坚创立了江西诗派。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 166, "section": "12.4 苏黄米蔡（下）", "type": "single", "question": "（）四大家影响最大的是米芾。", "options": [{"label": "A", "text": "清"}, {"label": "B", "text": "唐"}, {"label": "C", "text": "明"}, {"label": "D", "text": "宋"}], "answer": "D"}, {"id": 167, "section": "12.4 苏黄米蔡（下）", "type": "single", "question": "（）被世称为“小米”。", "options": [{"label": "A", "text": "米芾"}, {"label": "B", "text": "米友仁"}, {"label": "C", "text": "欧阳询"}, {"label": "D", "text": "王献之"}], "answer": "B"}, {"id": 168, "section": "12.4 苏黄米蔡（下）", "type": "single", "question": "（）不属于蔡京的代表作。", "options": [{"label": "A", "text": "《行书对联》"}, {"label": "B", "text": "《节夫帖》"}, {"label": "C", "text": "《听琴图题诗》"}, {"label": "D", "text": "《十八学士图跋》"}], "answer": "A"}, {"id": 169, "section": "12.4 苏黄米蔡（下）", "type": "judge", "question": "宋代是一个书法艺术以及文学艺术发展都很衰微的时代。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 170, "section": "12.4 苏黄米蔡（下）", "type": "judge", "question": "瘦金体是宋徽宗自创的一种新书体。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 171, "section": "13.1 赵俞康鲜", "type": "single", "question": "（）是赵绘画的传世名作。", "options": [{"label": "A", "text": "《草书心经》"}, {"label": "B", "text": "《跋文赋》"}, {"label": "C", "text": "《急就章》"}, {"label": "D", "text": "《鹊华秋色图》"}], "answer": "D"}, {"id": 172, "section": "13.1 赵俞康鲜", "type": "single", "question": "元朝的是（）是“楷书四大家”之一。", "options": [{"label": "A", "text": "柳公权"}, {"label": "B", "text": "颜真卿"}, {"label": "C", "text": "赵孟頫"}, {"label": "D", "text": "欧阳询"}], "answer": "C"}, {"id": 173, "section": "13.1 赵俞康鲜", "type": "single", "question": "《汲黯传》是学习（）的一个范本。", "options": [{"label": "A", "text": "小楷"}, {"label": "B", "text": "隶书"}, {"label": "C", "text": "行书"}, {"label": "D", "text": "草书"}], "answer": "A"}, {"id": 174, "section": "13.1 赵俞康鲜", "type": "judge", "question": "杨维桢诗风奇诡，文字奇古，因而被称为铁崖体。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 175, "section": "13.1 赵俞康鲜", "type": "judge", "question": "两宋书法的精华集中在南宋。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 176, "section": "14.1 征明其昌", "type": "single", "question": "（）不在明代所说的“三杨”之列。", "options": [{"label": "A", "text": "杨荣"}, {"label": "B", "text": "杨士奇"}, {"label": "C", "text": "杨溥"}, {"label": "D", "text": "杨凌"}], "answer": "D"}, {"id": 177, "section": "14.1 征明其昌", "type": "single", "question": "（）是近代著名的书法理论家丁文隽的代表作。", "options": [{"label": "A", "text": "《行书册页》"}, {"label": "B", "text": "《书法经论》"}, {"label": "C", "text": "《论书语》"}, {"label": "D", "text": "《金农漆书》"}], "answer": "B"}, {"id": 178, "section": "14.1 征明其昌", "type": "single", "question": "“晋人书取韵，唐人书取法，宋人书取意”，这个观点是（）提出来的。", "options": [{"label": "A", "text": "董其昌"}, {"label": "B", "text": "宋克"}, {"label": "C", "text": "张瑞图"}, {"label": "D", "text": "朴茂"}], "answer": "A"}, {"id": 179, "section": "14.1 征明其昌", "type": "judge", "question": "明代已经不盛行帖学了。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 180, "section": "14.1 征明其昌", "type": "judge", "question": "郑板桥是明代晚期最著名的书法大家。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 181, "section": "14.2 枝山瑞图", "type": "single", "question": "（）是唐伯虎的作品。", "options": [{"label": "A", "text": "《伯远帖》"}, {"label": "B", "text": "《赤壁赋》"}, {"label": "C", "text": "《中秋帖》"}, {"label": "D", "text": "《漫兴诗稿》"}], "answer": "D"}, {"id": 182, "section": "14.2 枝山瑞图", "type": "single", "question": "（）不属于王充的作品。", "options": [{"label": "A", "text": "《送阵子龄会试》"}, {"label": "B", "text": "《西苑诗》"}, {"label": "C", "text": "《快雪时请帖》"}, {"label": "D", "text": "《游包山集》"}], "answer": "C"}, {"id": 183, "section": "14.2 枝山瑞图", "type": "single", "question": "以下不是“吴中四才子”的是（）。", "options": [{"label": "A", "text": "张瑞图"}, {"label": "B", "text": "祝允明"}, {"label": "C", "text": "文徽明"}, {"label": "D", "text": "徐祯卿"}], "answer": "A"}, {"id": 184, "section": "14.2 枝山瑞图", "type": "judge", "question": "徐祯卿发明了一种用笔方法，叫金刚杵。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 185, "section": "14.2 枝山瑞图", "type": "judge", "question": "宋克不是明代初期闻名于书坛的书法家“三宋二沈”之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 186, "section": "15.1 中兴尚变", "type": "single", "question": "（）不是清代晚期的书法家。", "options": [{"label": "A", "text": "赵之谦"}, {"label": "B", "text": "康有为"}, {"label": "C", "text": "何绍基"}, {"label": "D", "text": "王充"}], "answer": "D"}, {"id": 187, "section": "15.1 中兴尚变", "type": "single", "question": "（）的文号是“八大山人”。", "options": [{"label": "A", "text": "张裕钊"}, {"label": "B", "text": "吴昌硕"}, {"label": "C", "text": "朱耷"}, {"label": "D", "text": "金农"}], "answer": "C"}, {"id": 188, "section": "15.1 中兴尚变", "type": "single", "question": "被称为“清初第一写家”的是（）的书法。", "options": [{"label": "A", "text": "傅山"}, {"label": "B", "text": "郑板桥"}, {"label": "C", "text": "刘墉"}, {"label": "D", "text": "王文治"}], "answer": "A"}, {"id": 189, "section": "15.1 中兴尚变", "type": "judge", "question": "傅山的书法形式主要是楷书。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 190, "section": "15.1 中兴尚变", "type": "judge", "question": "郑板桥是“诗书画三绝”。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 191, "section": "15.2 碑学大成", "type": "single", "question": "“浓墨宰相，淡墨探花”，指的是刘墉和（）。", "options": [{"label": "A", "text": "何绍基"}, {"label": "B", "text": "阮元"}, {"label": "C", "text": "邓石如"}, {"label": "D", "text": "王文治"}], "answer": "D"}, {"id": 192, "section": "15.2 碑学大成", "type": "single", "question": "漆书是（）提出的一种独特的书体。", "options": [{"label": "A", "text": "郑板桥"}, {"label": "B", "text": "金农"}, {"label": "C", "text": "刘墉"}, {"label": "D", "text": "赵之谦"}], "answer": "B"}, {"id": 193, "section": "15.2 碑学大成", "type": "single", "question": "（）是郑板桥的代表作之一。", "options": [{"label": "A", "text": "《新修城隍庙碑》"}, {"label": "B", "text": "《金农漆书》"}, {"label": "C", "text": "《行书东坡文》"}, {"label": "D", "text": "《行书对联》"}], "answer": "A"}, {"id": 194, "section": "15.2 碑学大成", "type": "judge", "question": "金农不是扬州八怪之一。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 195, "section": "15.2 碑学大成", "type": "judge", "question": "中国科举制度在殿试中取得进士第二名叫做探花。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "X"}, {"id": 196, "section": "15.3 返本开新", "type": "single", "question": "中国书法史上很著名的一个书法理论著作是康有为的（）。", "options": [{"label": "A", "text": "《艺舟双楫》"}, {"label": "B", "text": "《论书语》"}, {"label": "C", "text": "《行书册页》"}, {"label": "D", "text": "《广艺舟双楫》"}], "answer": "D"}, {"id": 197, "section": "15.3 返本开新", "type": "single", "question": "（）的代表作是《论书语》。", "options": [{"label": "A", "text": "包世臣"}, {"label": "B", "text": "吴昌硕"}, {"label": "C", "text": "孙伯翔"}, {"label": "D", "text": "赵之谦"}], "answer": "C"}, {"id": 198, "section": "15.3 返本开新", "type": "single", "question": "楷书则主要包括（）和魏碑。", "options": [{"label": "A", "text": "唐楷"}, {"label": "B", "text": "宋楷"}, {"label": "C", "text": "明楷"}, {"label": "D", "text": "清楷"}], "answer": "A"}, {"id": 199, "section": "15.3 返本开新", "type": "judge", "question": "吴昌硕是清末著名的书画家。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}, {"id": 200, "section": "15.3 返本开新", "type": "judge", "question": "康有为提倡碑学。（）", "options": [{"label": "√", "text": "正确"}, {"label": "X", "text": "错误"}], "answer": "√"}]}];
+const TN={single:'单选题',multi:'多选题',judge:'判断题'};
+
+// State
+let cb=null,qs=[],ua={},ix=0,done=false,mode='quiz';
+let ts=0,ti=null,st=null;
+let qti=null,qtl=0,qtt=0;
+let rvList=[],rvIx=0;
+
+// Helpers
+function shuf(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function fmt(s){const m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+function fdat(iso){const d=new Date(iso),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function now(){return new Date().toISOString()}
+
+// Theme
+function toggleTheme(){const b=document.documentElement;const t=b.getAttribute('data-theme')==='dark'?'light':'dark';b.setAttribute('data-theme',t);saveSet('theme',t)}
+function applyTheme(){const t=loadSet('theme');if(t)document.documentElement.setAttribute('data-theme',t)}
+
+// Storage
+function lds(){try{return JSON.parse(localStorage.getItem('qr')||'{}')}catch(e){return{}}}
+function svs(s){localStorage.setItem('qr',JSON.stringify(s))}
+function gH(){return lds().history||[]}
+function gWB(){return lds().wrongBook||{}}
+function gBM(){return lds().bookmarks||{}}
+function loadSet(k){try{return JSON.parse(localStorage.getItem('qs')||'{}')[k]}catch(e){return null}}
+function saveSet(k,v){try{const s=JSON.parse(localStorage.getItem('qs')||'{}');s[k]=v;localStorage.setItem('qs',JSON.stringify(s))}catch(e){}}
+
+function addRec(rec){
+const s=lds();s.history=s.history||[];s.history.unshift(rec);if(s.history.length>50)s.history=s.history.slice(0,50);
+if(rec.wrongDetails&&rec.wrongDetails.length){s.wrongBook=s.wrongBook||{};const bk=s.wrongBook[rec.bank]||[];
+for(const w of rec.wrongDetails){const k=w.question;const ei=bk.findIndex(x=>x.question===k);if(ei>=0)bk[ei]={...w,date:rec.date};else bk.push({...w,date:rec.date})}s.wrongBook[rec.bank]=bk}
+const today=new Date().toISOString().slice(0,10);s.streak=s.streak||{};const last=s.streak.lastDate;
+if(last!==today){const yes=new Date(Date.now()-86400000).toISOString().slice(0,10);s.streak.count=(last===yes?(s.streak.count||0):0)+1;s.streak.lastDate=today}
+svs(s);
+}
+
+function clearHistory(){if(confirm('确定清空所有历史记录？')){const s=lds();s.history=[];svs(s);navTo('history')}}
+function clearWrongBook(){if(confirm('确定清空所有错题本？')){const s=lds();s.wrongBook={};svs(s);navTo('wrongbook')}}
+
+// Navigation
+function hideAll(){['pg-start','pg-quiz','pg-result','pg-review','pg-history','pg-wrongbook','pg-bookmarks','pg-stats'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'})}
+function setHdr(title,backFn){
+document.getElementById('hdr-title').textContent=title;
+const left=document.querySelector('#hdr-main .hdr-left');
+left.innerHTML=backFn?'<button class="hdr-btn" onclick="'+backFn+'">← 返回</button>':'';
+}
+function navHome(){stopTimers();done=false;rvList=[];hideAll();document.getElementById('pg-start').style.display='block';setHdr(BANKS.length===1?BANKS[0].name:'答题练习',null);window.scrollTo(0,0)}
+function navTo(page){
+stopTimers();done=false;hideAll();
+const pages={history:['pg-history','历史记录','navHome()'],wrongbook:['pg-wrongbook','错题本','navHome()'],bookmarks:['pg-bookmarks','收藏夹','navHome()'],stats:['pg-stats','学习统计','navHome()']};
+const[el,t,back]=pages[page];
+document.getElementById(el).style.display='block';setHdr(t,back);
+if(page==='history')renderHistory();
+if(page==='wrongbook')renderWB();
+if(page==='bookmarks')renderBM();
+if(page==='stats')renderStats();
+window.scrollTo(0,0);
+}
+
+// Timers
+function stopTimers(){clearInterval(ti);ti=null;clearInterval(qti);qti=null;document.getElementById('qt').style.display='none'}
+function startTimer(){ts=0;document.getElementById('timer').textContent='00:00';document.getElementById('timer').classList.remove('warn');
+ti=setInterval(()=>{ts++;document.getElementById('timer').textContent=fmt(ts);if(ts>=1800)document.getElementById('timer').classList.add('warn')},1000)}
+function startQTimer(){const t=parseInt(document.getElementById('set-tlimit').value);if(!t)return;qtt=t;qtl=t;document.getElementById('qt').style.display='block';const f=document.getElementById('qt-fill');f.style.width='100%';f.classList.remove('warn');
+qti=setInterval(()=>{qtl--;f.style.width=(qtl/qtt*100)+'%';if(qtl<=5)f.classList.add('warn');if(qtl<=0){stopTimers();timeUp()}},1000)}
+function stopQTimer(){clearInterval(qti);qti=null;document.getElementById('qt').style.display='none'}
+function timeUp(){if(done||mode==='browse'){nextQ();return}const q=qs[ix];const u=getUA(q.id);if(!u)setUA(q.id,null);showFB(q);setTimeout(()=>{if(ix<qs.length-1)nextQ()},1200)}
+
+// Init
+function init(){
+const bl=document.getElementById('bank-list');
+bl.innerHTML=BANKS.map((b,i)=>`<div class="bank-opt${i===0?' on':''}" data-idx="${i}" onclick="selBk(${i})"><div class="bank-dot"></div><div><div class="bank-name">${b.name}</div><div class="bank-stat">${b.count} 题 · 单选${b.types.single||0} 多选${b.types.multi||0} 判断${b.types.judge||0}</div></div></div>`).join('');
+selBk(0);applyTheme();setHdr(BANKS.length===1?BANKS[0].name:'答题练习',null);
+}
+function selBk(idx){cb=BANKS[idx];document.querySelectorAll('.bank-opt').forEach((e,i)=>e.classList.toggle('on',i===idx));
+const cl=document.getElementById('ch-list');const chs=cb.chapters||[];
+cl.innerHTML=chs.length?chs.map(c=>`<label><input type="checkbox" value="${c}" checked> ${c}</label>`).join(''):'<span style="font-size:11px;color:var(--t3)">无章节信息</span>'}
+function selAllCh(v){document.querySelectorAll('#ch-list input[type=checkbox]').forEach(cb=>cb.checked=v)}
+function getSelChs(){return [...document.querySelectorAll('#ch-list input[type=checkbox]:checked')].map(cb=>cb.value)}
+function onModeChange(){const m=document.getElementById('set-mode').value}
+
+// Bookmarks
+function tglBM(){if(done||!qs.length)return;const q=qs[ix];const bm=gBM();const key=cb.name;bm[key]=bm[key]||[];const p=bm[key].indexOf(q.id);p>=0?bm[key].splice(p,1):bm[key].push(q.id);const s=lds();s.bookmarks=bm;svs(s);renderQ()}
+function isBM(qId){const bm=gBM();return (bm[cb?cb.name:'']||[]).includes(qId)}
+
+// Start quiz
+function startQuiz(){
+if(!cb){alert('请选择题库');return}
+mode=document.getElementById('set-mode').value;
+const count=parseInt(document.getElementById('set-count').value);
+const chs=getSelChs();
+let pool=cb.questions.slice();
+if(chs.length&&chs.length<(cb.chapters||[]).length)pool=pool.filter(q=>chs.includes(q.section));
+if(!pool.length){alert('筛选后无题目');return}
+pool=shuf(pool);
+if(count>0&&count<pool.length)pool=pool.slice(0,count);
+qs=pool;ua={};ix=0;done=false;st=now();
+hideAll();document.getElementById('pg-quiz').style.display='block';setHdr(cb.name,null);
+startTimer();renderQ();upProg();window.scrollTo(0,0);
+}
+
+// Render question
+function getUA(qId){return ua[qId]||null}
+function setUA(qId,v){ua[qId]=v;upProg()}
+
+function renderQ(){
+if(!qs.length)return;
+const q=qs[ix];
+document.getElementById('qbadge').textContent=TN[q.type];document.getElementById('qbadge').className='badge '+q.type[0];
+document.getElementById('qsec').textContent=q.section;
+document.getElementById('qtxt').textContent=q.question;
+document.getElementById('qbm').textContent=isBM(q.id)?'★':'☆';
+document.getElementById('qbm').className='qbm'+(isBM(q.id)?' on':'');
+
+const ans=getUA(q.id);
+const od=document.getElementById('qopts');od.innerHTML='';
+const fb=document.getElementById('fb');fb.className='fb';fb.style.display='none';
+
+const ca=mode==='browse'?q.answer:null;
+
+q.options.forEach(o=>{
+const div=document.createElement('div');div.className='opt-item';
+div.innerHTML=`<span class="opt-lbl">${o.label}</span><span>${o.text}</span>`;
+const sel=q.type==='multi'?(Array.isArray(ans)&&ans.includes(o.label)):(ans===o.label);
+if(sel)div.classList.add('sel');
+div.addEventListener('click',()=>{
+if(done||mode==='browse')return;
+if(q.type==='multi'){
+let cur=(getUA(q.id)||[]).slice();const p=cur.indexOf(o.label);
+p>=0?cur.splice(p,1):cur.push(o.label);cur.sort();setUA(q.id,cur);
+}else{setUA(q.id,o.label)}
+const inst=document.getElementById('tgl-fb').classList.contains('on');
+if(inst&&q.type!=='multi'){showFB(q);setTimeout(()=>nextQ(),1000)}
+else renderQ();
+});
+od.appendChild(div);
+});
+
+// Browse: highlight answer
+if(mode==='browse'&&ca!==null){
+od.querySelectorAll('.opt-item').forEach(el=>{
+const l=el.querySelector('.opt-lbl').textContent;
+if(q.type==='multi'?ca.includes(l):ca===l)el.classList.add('ok');
+});
+}
+
+document.getElementById('cx').textContent=ix+1;
+document.getElementById('btn-prev').disabled=ix===0;
+document.getElementById('btn-next').disabled=ix===qs.length-1;
+stopQTimer();if(mode!=='browse')startQTimer();
+}
+
+function showFB(q){
+const u=getUA(q.id);const ca=q.answer;let ok=false;
+if(q.type==='multi')ok=((u||[]).slice().sort().join(''))===((ca||[]).slice().sort().join(''));
+else ok=(u===ca);
+const fb=document.getElementById('fb');fb.style.display='block';
+fb.className=ok?'fb ri':'fb er';
+fb.textContent=ok?'✓ 正确！':'✗ 错误！正确答案：'+(q.type==='multi'?ca.join(', '):ca);
+document.querySelectorAll('#qopts .opt-item').forEach(el=>{
+const l=el.querySelector('.opt-lbl').textContent;
+const ic=q.type==='multi'?ca.includes(l):ca===l;
+const iu=q.type==='multi'?(u||[]).includes(l):u===l;
+if(ic&&!iu)el.classList.add('rev');
+if(iu&&!ic)el.classList.add('err');
+if(ic&&iu)el.classList.add('ok');
+});
+}
+
+function upProg(){
+const t=qs.length;
+const a=Object.keys(ua).filter(id=>ua[id]!==null).length;
+document.getElementById('prog-bar').style.width=(t?(a/t*100):0)+'%';
+document.getElementById('ca').textContent=a;
+}
+
+// Nav
+function prevQ(){if(ix>0){ix--;renderQ()}}
+function nextQ(){if(ix<qs.length-1){ix++;renderQ();window.scrollTo(0,0)}else{showConfirm()}}
+
+// Confirm
+function showConfirm(){
+const t=qs.length,d=Object.keys(ua).filter(id=>ua[id]!==null).length;
+document.getElementById('s-total').textContent=t;
+document.getElementById('s-done').textContent=d;
+document.getElementById('s-left').textContent=t-d;
+document.getElementById('mdl-confirm').classList.add('show');
+}
+function hideConfirm(){document.getElementById('mdl-confirm').classList.remove('show')}
+
+// Submit
+function submitExam(){
+done=true;stopTimers();hideConfirm();
+const tsp=fmt(ts);let ok=0;const wl=[];
+qs.forEach(q=>{
+const u=getUA(q.id);const ca=q.answer;let isOk=false;
+if(q.type==='multi')isOk=((u||[]).slice().sort().join(''))===((ca||[]).slice().sort().join(''));
+else isOk=(u===ca);
+isOk?ok++:wl.push({...q,userAnswer:u});
+});
+const total=qs.length,rate=total?Math.round(ok/total*100):0;
+const rec={id:st,bank:cb.name,date:st,total,correct:ok,wrong:total-ok,rate,timeSpent:tsp,timeSeconds:ts,
+wrongDetails:wl.map(w=>({section:w.section,type:w.type,question:w.question,options:w.options,correctAnswer:w.answer,userAnswer:w.userAnswer}))};
+rvList=qs.map(q=>({...q,userAnswer:getUA(q.id)}));
+addRec(rec);
+
+// Show result
+hideAll();document.getElementById('pg-result').style.display='block';setHdr('答题结果','navHome()');
+document.getElementById('r-num').textContent=ok;
+document.getElementById('r-pct').textContent='/'+total+' · '+rate+'%';
+document.getElementById('r-ok').textContent=ok;
+document.getElementById('r-ng').textContent=total-ok;
+document.getElementById('r-rate').textContent=rate+'%';
+document.getElementById('r-time').textContent=tsp;
+
+const wlDiv=document.getElementById('wrong-list');
+if(!wl.length){wlDiv.innerHTML='<div class="card" style="text-align:center;padding:28px"><p style="color:var(--green)">🎉 全部正确！</p></div>'}
+else{wlDiv.innerHTML=`<div style="font-size:14px;color:var(--red);margin-bottom:8px;font-weight:bold">错题汇总（${wl.length} 题）</div>`+wl.map(w=>{
+const us=w.type==='multi'?((w.userAnswer||[]).length?w.userAnswer.join(', '):'未答'):(w.userAnswer||'未答');
+const cs=w.type==='multi'?(w.answer||[]).join(', '):w.answer;
+return`<div class="witem"><div class="whd"><span class="badge ${w.type[0]}">${TN[w.type]}</span><span class="wsec">${w.section}</span></div><div class="wq">${w.question}</div><div>你的：<span class="wu">${us}</span> &nbsp; 正确：<span class="wc">${cs}</span></div></div>`}).join('')}
+window.scrollTo(0,0);
+}
+
+// Review
+function showReview(){if(!rvList.length)return;rvIx=0;hideAll();document.getElementById('pg-review').style.display='block';setHdr('逐题回顾','navHome()');renderRV()}
+function renderRV(){
+const q=rvList[rvIx];const u=q.userAnswer;const ca=q.answer;let ok=false;
+if(q.type==='multi')ok=((u||[]).slice().sort().join(''))===((ca||[]).slice().sort().join(''));else ok=(u===ca);
+document.getElementById('rv-badge').textContent=TN[q.type];document.getElementById('rv-badge').className='badge '+q.type[0];
+document.getElementById('rv-idx').textContent=(rvIx+1)+' / '+rvList.length;
+document.getElementById('rv-result').textContent=ok?'✓ 正确':'✗ 错误';
+document.getElementById('rv-result').style.color=ok?'var(--green)':'var(--red)';
+document.getElementById('rv-q').textContent=q.question;
+const od=document.getElementById('rv-opts');od.innerHTML='';
+q.options.forEach(o=>{const ic=q.type==='multi'?ca.includes(o.label):ca===o.label;const iu=q.type==='multi'?(u||[]).includes(o.label):u===o.label;
+let cls='opt-item';if(ic&&iu)cls+=' ok';else if(ic)cls+=' ok';else if(iu)cls+=' err';
+od.innerHTML+=`<div class="${cls}"><span class="opt-lbl">${o.label}</span><span>${o.text}</span></div>`});
+document.getElementById('btn-rv-prev').disabled=rvIx===0;
+document.getElementById('btn-rv-next').disabled=rvIx===rvList.length-1;
+}
+function rvMove(d){rvIx+=d;if(rvIx>=0&&rvIx<rvList.length)renderRV()}
+
+// History
+function renderHistory(){
+const h=gH();const hl=document.getElementById('hlist');
+document.getElementById('btn-clear-h').style.display=h.length?'inline-block':'none';
+if(!h.length){hl.innerHTML='<div class="empt"><div class="ic">📋</div><p>暂无历史记录</p></div>';return}
+hl.innerHTML=h.map(r=>`<div class="hitem" onclick="showDetail('${r.id}')"><div class="hinfo"><div class="hn">${r.bank}</div><div class="hd">${fdat(r.date)}</div><div class="hs">${r.total}题 · 对${r.correct}错${r.wrong} · ${r.timeSpent}</div></div><div><div class="hr ${r.rate>=80?'good':r.rate>=60?'mid':'bad'}">${r.rate}%</div></div></div>`).join('');
+}
+function showDetail(id){const h=gH();const r=h.find(x=>x.id===id);if(!r)return;const md=document.getElementById('mdl-detail');const ct=document.getElementById('detail-content');const d=r.wrongDetails||[];
+if(!d.length){ct.innerHTML='<p style="color:var(--green);text-align:center">全部正确！</p>'}else{ct.innerHTML='<p style="color:var(--red);margin-bottom:8px">错题（'+d.length+'）：</p>'+d.map(w=>{const us=w.type==='multi'?((w.userAnswer||[]).length?w.userAnswer.join(', '):'未答'):(w.userAnswer||'未答');const cs=w.type==='multi'?(w.correctAnswer||[]).join(', '):w.correctAnswer;return`<div class="witem"><span class="badge ${w.type[0]}">${TN[w.type]}</span><div class="wq" style="font-size:13px">${w.question}</div><div><span class="wu">你的：${us}</span> &nbsp; <span class="wc">正确：${cs}</span></div></div>`}).join('')}md.classList.add('show')}
+
+// Wrong book
+function renderWB(){
+const wb=gWB();const wbl=document.getElementById('wblist');const banks=Object.keys(wb);
+document.getElementById('btn-clear-wb').style.display=banks.length?'inline-block':'none';
+if(!banks.length){wbl.innerHTML='<div class="empt"><div class="ic">📖</div><p>错题本为空</p></div>';return}
+wbl.innerHTML=banks.map(bk=>`<div style="margin-bottom:14px"><div class="grp-hd">${bk}（${wb[bk].length}题）</div>`+wb[bk].map(w=>{const us=w.type==='multi'?((w.userAnswer||[]).length?w.userAnswer.join(', '):'未答'):(w.userAnswer||'未答');const cs=w.type==='multi'?(w.correctAnswer||[]).join(', '):w.correctAnswer;return`<div class="witem"><div class="whd"><span class="badge ${w.type[0]}">${TN[w.type]}</span><span class="wsec">${w.section||''}</span></div><div class="wq">${w.question}</div><div>你的：<span class="wu">${us}</span> &nbsp; 正确：<span class="wc">${cs}</span></div>${w.date?`<div style="font-size:10px;color:var(--t3);margin-top:3px">${fdat(w.date)}</div>`:''}</div>`}).join('')+'</div>').join('');
+}
+
+// Bookmarks
+function renderBM(){
+const bm=gBM();const bl=document.getElementById('bmlist');const keys=Object.keys(bm);
+if(!keys.length||keys.every(k=>!bm[k].length)){bl.innerHTML='<div class="empt"><div class="ic">⭐</div><p>收藏夹为空<br>答题时点击 ⭐ 即可收藏</p></div>';return}
+bl.innerHTML=keys.filter(k=>bm[k].length).map(bk=>{const qids=bm[bk];const bank=BANKS.find(b=>b.name===bk);const qqs=(bank?bank.questions:[]).filter(q=>qids.includes(q.id));
+if(!qqs.length)return'';return`<div style="margin-bottom:12px"><div class="grp-hd">${bk}（${qqs.length}题）</div>`+qqs.map(q=>`<div class="bmcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1"><span class="badge ${q.type[0]}">${TN[q.type]}</span><span style="font-size:10px;color:var(--t3);margin-left:6px">${q.section}</span><div style="font-size:14px;line-height:1.6;margin-top:4px">${q.question}</div><div style="font-size:11px;color:var(--t3);margin-top:3px">答案：${q.type==='multi'?q.answer.join(', '):q.answer}</div></div><span style="font-size:18px;color:#f4b400;cursor:pointer" onclick="rmBM('${bk}',${q.id});renderBM()">★</span></div></div>`).join('')+'</div>'}).join('');
+}
+function rmBM(bank,qId){const bm=gBM();if(bm[bank]){bm[bank]=bm[bank].filter(id=>id!==qId);const s=lds();s.bookmarks=bm;svs(s)}}
+
+// Stats
+let chartT=null,chartC=null;
+function renderStats(){
+const h=gH();const wb=gWB();const total=h.reduce((s,r)=>s+r.total,0);const tc=h.reduce((s,r)=>s+r.correct,0);
+const avg=tc&&total?Math.round(tc/total*100):0;const stk=lds().streak||{};const cnt=stk.count||0;
+document.getElementById('stats-grid').innerHTML=`
+<div class="scard"><div class="v">${h.length}</div><div class="l">答题次数</div></div>
+<div class="scard"><div class="v">${total}</div><div class="l">累计做题</div></div>
+<div class="scard"><div class="v">${avg}%</div><div class="l">总正确率</div></div>
+<div class="scard"><div class="v">${cnt}</div><div class="l">连续打卡(天)</div></div>`;
+
+if(chartT)chartT.destroy();const ctx=document.getElementById('chart-trend');if(!ctx)return;
+const d30=[];const nd=new Date();
+for(let i=29;i>=0;i--){const d=new Date(nd);d.setDate(d.getDate()-i);d30.push({date:d.toISOString().slice(0,10),total:0,correct:0})}
+h.forEach(r=>{const day=r.date.slice(0,10);const m=d30.find(x=>x.date===day);if(m){m.total+=r.total;m.correct+=r.correct}});
+chartT=new Chart(ctx,{type:'line',data:{labels:d30.map(d=>d.date.slice(5)),datasets:[{label:'正确率(%)',data:d30.map(d=>d.total?Math.round(d.correct/d.total*100):null),borderColor:'#b22222',backgroundColor:'rgba(178,34,34,0.1)',fill:true,tension:.3,pointRadius:2,spanGaps:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+
+if(chartC)chartC.destroy();const cctx=document.getElementById('chart-chapter');
+const chS={};
+Object.values(wb).forEach(qs=>qs.forEach(q=>{const ch=q.section||'未知';chS[ch]=(chS[ch]||0)+1}));
+const chK=Object.keys(chS).sort((a,b)=>chS[b]-chS[a]);
+if(chK.length){chartC=new Chart(cctx,{type:'bar',data:{labels:chK.map(k=>k.length>14?k.slice(0,14)+'…':k),datasets:[{label:'错题数',data:chK.map(k=>chS[k]),backgroundColor:'rgba(178,34,34,0.6)',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{stepSize:1}}}}});}
+}
+
+// Print
+function printWrongBook(){
+const wb=gWB();const all=[];Object.entries(wb).forEach(([bk,qs])=>qs.forEach(q=>all.push({bank:bk,...q})));
+if(!all.length){alert('暂无错题可打印');return}
+const win=window.open('','','width=800,height=600');
+win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>错题本</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;padding:20px;font-size:13px;line-height:1.8}
+h2{text-align:center;border-bottom:2px solid #000;padding-bottom:8px}
+.q-it{border:1px solid #ccc;padding:12px;margin-bottom:8px;page-break-inside:avoid}
+.e{color:#c62828;font-weight:bold}.g{color:#2e7d32;font-weight:bold}</style></head><body>
+<h2>错题本</h2><p style="text-align:center;color:#666">${fdat(now())}</p>
+${all.map((q,i)=>`<div class="q-it"><b>${i+1}.</b> [${TN[q.type]||q.type}] ${q.question}<br>
+<span style="color:#888">${(q.options||[]).map(o=>o.label+'. '+o.text).join(' &nbsp; ')}</span><br>
+你的：<span class="e">${q.type==='multi'?((q.userAnswer||[]).length?q.userAnswer.join(', '):'未答'):(q.userAnswer||'未答')}</span> &nbsp;
+正确：<span class="g">${q.type==='multi'?(q.correctAnswer||[]).join(', '):q.correctAnswer}</span></div>`).join('')}</body></html>`);
+win.document.close();setTimeout(()=>win.print(),500);
+}
+
+// Retake
+function retakeQuiz(){
+let pool=mode==='wrong'?getWBQs():cb.questions.slice();
+const chs=getSelChs();if(chs.length&&chs.length<(cb.chapters||[]).length)pool=pool.filter(q=>chs.includes(q.section));
+const count=parseInt(document.getElementById('set-count').value);
+pool=shuf(pool);if(count>0&&count<pool.length)pool=pool.slice(0,count);
+qs=pool;ua={};ix=0;done=false;st=now();
+hideAll();document.getElementById('pg-quiz').style.display='block';setHdr(cb.name,null);
+document.getElementById('ct').textContent=qs.length;
+startTimer();renderQ();upProg();window.scrollTo(0,0);
+}
+function getWBQs(){const wb=gWB();const bk=wb[cb.name]||[];return bk.map(w=>cb.questions.find(q=>q.question===w.question)).filter(Boolean)}
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+if(done||document.getElementById('pg-quiz').style.display==='none')return;
+if(e.key==='ArrowLeft')prevQ();if(e.key==='ArrowRight')nextQ();
+const q=qs[ix];if(q&&q.options){const idx='ABCD'.indexOf(e.key.toUpperCase());if(idx>=0&&idx<q.options.length){const opts=document.querySelectorAll('#qopts .opt-item');if(opts[idx])opts[idx].click()}}
+});
+
+// Modal backdrop close
+document.getElementById('mdl-confirm').addEventListener('click',function(e){if(e.target===this)hideConfirm()});
+document.getElementById('mdl-detail').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show')});
+
+// PWA
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// Go
+init();
+</script>
+</body>
+</html>

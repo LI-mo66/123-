@@ -1,0 +1,9 @@
+pdfs/
+parse_all.py
+parse_pdf.py
+quiz_template.html
+questions.json
+test.py
+.claude/
+__pycache__/
+*.pyc
